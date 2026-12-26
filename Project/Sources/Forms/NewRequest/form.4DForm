@@ -1,0 +1,171 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 440,
+	"height": 280,
+	"windowTitle": "New relief request",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 20,
+	"bottomMargin": 18,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"tx_h": {
+					"type": "text",
+					"left": 20,
+					"top": 16,
+					"width": 400,
+					"height": 24,
+					"text": "New relief request",
+					"fontSize": 17,
+					"fontWeight": "bold"
+				},
+				"l0": {
+					"type": "text",
+					"left": 20,
+					"top": 59,
+					"width": 130,
+					"height": 18,
+					"text": "Site",
+					"fontSize": 13
+				},
+				"dd_centre": {
+					"type": "dropdown",
+					"left": 160,
+					"top": 56,
+					"width": 260,
+					"height": 24,
+					"dataSource": "Form.ddCentre",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"l1": {
+					"type": "text",
+					"left": 20,
+					"top": 93,
+					"width": 130,
+					"height": 18,
+					"text": "Package",
+					"fontSize": 13
+				},
+				"dd_kit": {
+					"type": "dropdown",
+					"left": 160,
+					"top": 90,
+					"width": 260,
+					"height": 24,
+					"dataSource": "Form.ddKit",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"l2": {
+					"type": "text",
+					"left": 20,
+					"top": 127,
+					"width": 130,
+					"height": 18,
+					"text": "Kits",
+					"fontSize": 13
+				},
+				"in_kits": {
+					"type": "input",
+					"left": 162,
+					"top": 126,
+					"width": 256,
+					"height": 20,
+					"dataSource": "Form.kits",
+					"dataSourceTypeHint": "integer",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"l3": {
+					"type": "text",
+					"left": 20,
+					"top": 161,
+					"width": 130,
+					"height": 18,
+					"text": "Urgency 1–5",
+					"fontSize": 13
+				},
+				"in_urg": {
+					"type": "input",
+					"left": 162,
+					"top": 160,
+					"width": 256,
+					"height": 20,
+					"dataSource": "Form.urgency",
+					"dataSourceTypeHint": "integer",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"l4": {
+					"type": "text",
+					"left": 20,
+					"top": 195,
+					"width": 130,
+					"height": 18,
+					"text": "Needed by",
+					"fontSize": 13
+				},
+				"in_need": {
+					"type": "input",
+					"left": 162,
+					"top": 194,
+					"width": 256,
+					"height": 20,
+					"dataSource": "Form.needed",
+					"dataSourceTypeHint": "date",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"btn_ok": {
+					"type": "button",
+					"left": 330,
+					"top": 234,
+					"width": 90,
+					"height": 28,
+					"text": "Save",
+					"events": [
+						"onClick"
+					],
+					"action": "accept",
+					"defaultButton": true
+				},
+				"btn_no": {
+					"type": "button",
+					"left": 232,
+					"top": 234,
+					"width": 90,
+					"height": 28,
+					"text": "Cancel",
+					"events": [
+						"onClick"
+					],
+					"action": "cancel"
+				}
+			}
+		}
+	],
+	"events": [
+		"onLoad",
+		"onClick",
+		"onTimer"
+	],
+	"method": "method.4dm"
+}

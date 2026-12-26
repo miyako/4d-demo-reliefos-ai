@@ -1,0 +1,42 @@
+[
+	{
+		"form": "Shell",
+		"objects": 216
+	},
+	{
+		"form": "NewRequest",
+		"objects": 13
+	},
+	{
+		"form": "NewGift",
+		"objects": 13
+	},
+	{
+		"form": "NewCentre",
+		"objects": 17
+	},
+	{
+		"form": "Receive",
+		"objects": 5
+	},
+	{
+		"form": "DocHead",
+		"objects": 9
+	},
+	{
+		"form": "DocSection",
+		"objects": 2
+	},
+	{
+		"form": "DocRow",
+		"objects": 7
+	},
+	{
+		"form": "DocFig",
+		"objects": 1
+	},
+	{
+		"form": "DocFoot",
+		"objects": 3
+	}
+]

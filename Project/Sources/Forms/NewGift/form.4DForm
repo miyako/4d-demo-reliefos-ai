@@ -1,0 +1,172 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 440,
+	"height": 280,
+	"windowTitle": "Receive donated goods",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 20,
+	"bottomMargin": 18,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"tx_h": {
+					"type": "text",
+					"left": 20,
+					"top": 16,
+					"width": 400,
+					"height": 24,
+					"text": "Receive donated goods",
+					"fontSize": 17,
+					"fontWeight": "bold"
+				},
+				"l0": {
+					"type": "text",
+					"left": 20,
+					"top": 59,
+					"width": 130,
+					"height": 18,
+					"text": "Donor",
+					"fontSize": 13
+				},
+				"dd_donor": {
+					"type": "dropdown",
+					"left": 160,
+					"top": 56,
+					"width": 260,
+					"height": 24,
+					"dataSource": "Form.ddDonor",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"l1": {
+					"type": "text",
+					"left": 20,
+					"top": 93,
+					"width": 130,
+					"height": 18,
+					"text": "Warehouse",
+					"fontSize": 13
+				},
+				"dd_gwh": {
+					"type": "dropdown",
+					"left": 160,
+					"top": 90,
+					"width": 260,
+					"height": 24,
+					"dataSource": "Form.ddWh",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"l2": {
+					"type": "text",
+					"left": 20,
+					"top": 127,
+					"width": 130,
+					"height": 18,
+					"text": "Item",
+					"fontSize": 13
+				},
+				"dd_item": {
+					"type": "dropdown",
+					"left": 160,
+					"top": 124,
+					"width": 260,
+					"height": 24,
+					"dataSource": "Form.ddItem",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"l3": {
+					"type": "text",
+					"left": 20,
+					"top": 161,
+					"width": 130,
+					"height": 18,
+					"text": "Quantity",
+					"fontSize": 13
+				},
+				"in_qty": {
+					"type": "input",
+					"left": 162,
+					"top": 160,
+					"width": 256,
+					"height": 20,
+					"dataSource": "Form.qty",
+					"dataSourceTypeHint": "integer",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"l4": {
+					"type": "text",
+					"left": 20,
+					"top": 195,
+					"width": 130,
+					"height": 18,
+					"text": "Expiry date",
+					"fontSize": 13
+				},
+				"in_exp": {
+					"type": "input",
+					"left": 162,
+					"top": 194,
+					"width": 256,
+					"height": 20,
+					"dataSource": "Form.expiry",
+					"dataSourceTypeHint": "date",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"btn_ok": {
+					"type": "button",
+					"left": 330,
+					"top": 234,
+					"width": 90,
+					"height": 28,
+					"text": "Save",
+					"events": [
+						"onClick"
+					],
+					"action": "accept",
+					"defaultButton": true
+				},
+				"btn_no": {
+					"type": "button",
+					"left": 232,
+					"top": 234,
+					"width": 90,
+					"height": 28,
+					"text": "Cancel",
+					"events": [
+						"onClick"
+					],
+					"action": "cancel"
+				}
+			}
+		}
+	],
+	"events": [
+		"onLoad",
+		"onClick",
+		"onTimer"
+	],
+	"method": "method.4dm"
+}

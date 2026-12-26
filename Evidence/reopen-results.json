@@ -1,0 +1,38 @@
+{
+	"results": [
+		{
+			"name": "reopen: request count unchanged",
+			"passed": true,
+			"detail": "43"
+		},
+		{
+			"name": "reopen: stock ledger total unchanged",
+			"passed": true,
+			"detail": "8174"
+		},
+		{
+			"name": "reopen: distribution records unchanged",
+			"passed": true,
+			"detail": "439"
+		},
+		{
+			"name": "reopen: issued document reprints from its snapshot",
+			"passed": true,
+			"detail": "WB-0001"
+		},
+		{
+			"name": "reopen: seeding again changes nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "reopen: reference numbers continue",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"failed": 0,
+	"startedAt": "2026-12-26T09:31:14.100Z",
+	"total": 6,
+	"passed": 6
+}

@@ -1,0 +1,57 @@
+{
+	"ranAt": "2026-12-26T09:31:19.368Z",
+	"openMeteo": {
+		"count": 84,
+		"success": true
+	},
+	"openStreetMapRoutes": {
+		"success": true,
+		"count": 12,
+		"message": ""
+	},
+	"reliefWeb": {
+		"count": 20,
+		"success": true,
+		"message": ""
+	},
+	"nominatim": {
+		"success": true,
+		"places": [
+			{
+				"name": "Buzi",
+				"display": "Buzi, Sofala, Zona Centro, Moçambique",
+				"lat": -20.0760232,
+				"lon": 34.3582914
+			},
+			{
+				"name": "Rio Búzi",
+				"display": "Rio Búzi, Sofala, Zona Centro, Moçambique",
+				"lat": -20.2173434,
+				"lon": 33.6832952
+			}
+		]
+	},
+	"reliefWebAPIv2": {
+		"success": false,
+		"message": "HTTP 403 from https://api.reliefweb.int/v2/reports"
+	},
+	"sample": {
+		"route": {
+			"km": 171.7,
+			"hours": 3.5,
+			"source": "https://router.project-osrm.org/route/v1/driving/39.2666,-15.1165;39.9086,-16.2325?overview=simplified&geometries=geojson",
+			"retrievedAt": "2026-12-26T09:31:21.287Z"
+		},
+		"forecast": {
+			"day": "2026-12-26",
+			"rainMm": 9.6,
+			"tempMax": 30.4,
+			"retrievedAt": "2026-12-26T09:31:20.561Z"
+		},
+		"bulletin": {
+			"title": "Mozambique Health Cluster Bulletin, November 2026",
+			"link": "https://reliefweb.int/report/mozambique/mozambique-health-cluster-bulletin-november-2026",
+			"publishedOn": "2026-12-24"
+		}
+	}
+}

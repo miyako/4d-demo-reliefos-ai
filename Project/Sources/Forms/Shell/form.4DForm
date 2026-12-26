@@ -1,0 +1,3893 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 1280,
+	"height": 800,
+	"windowTitle": "ReliefOS",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"pages": [
+		{
+			"objects": {
+				"bg_page": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1280,
+					"height": 800,
+					"borderRadius": 0
+				},
+				"side_bar": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 200,
+					"height": 800,
+					"borderRadius": 0
+				},
+				"pic_logo": {
+					"type": "picture",
+					"left": 14,
+					"top": 14,
+					"width": 34,
+					"height": 34,
+					"picture": "/RESOURCES/Images/mark.svg",
+					"pictureFormat": "proportional"
+				},
+				"stx_brand": {
+					"type": "text",
+					"left": 54,
+					"top": 18,
+					"width": 140,
+					"height": 26,
+					"text": "ReliefOS",
+					"fontSize": 21,
+					"fontWeight": "bold"
+				},
+				"smu_org": {
+					"type": "text",
+					"left": 16,
+					"top": 52,
+					"width": 180,
+					"height": 18,
+					"text": "Harbour Relief Alliance",
+					"fontSize": 11
+				},
+				"navbar_1": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 78,
+					"width": 4,
+					"height": 30,
+					"borderRadius": 0
+				},
+				"navt_1": {
+					"type": "text",
+					"left": 22,
+					"top": 84,
+					"width": 160,
+					"height": 20,
+					"text": "Operations",
+					"fontSize": 14
+				},
+				"nav_1": {
+					"type": "button",
+					"left": 8,
+					"top": 78,
+					"width": 184,
+					"height": 30,
+					"text": "",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"shortcutAccel": true,
+					"shortcutKey": "1",
+					"focusable": false
+				},
+				"navbar_2": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 112,
+					"width": 4,
+					"height": 30,
+					"borderRadius": 0
+				},
+				"navt_2": {
+					"type": "text",
+					"left": 22,
+					"top": 118,
+					"width": 160,
+					"height": 20,
+					"text": "Warehouses",
+					"fontSize": 14
+				},
+				"nav_2": {
+					"type": "button",
+					"left": 8,
+					"top": 112,
+					"width": 184,
+					"height": 30,
+					"text": "",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"shortcutAccel": true,
+					"shortcutKey": "2",
+					"focusable": false
+				},
+				"navbar_3": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 146,
+					"width": 4,
+					"height": 30,
+					"borderRadius": 0
+				},
+				"navt_3": {
+					"type": "text",
+					"left": 22,
+					"top": 152,
+					"width": 160,
+					"height": 20,
+					"text": "Allocation",
+					"fontSize": 14
+				},
+				"nav_3": {
+					"type": "button",
+					"left": 8,
+					"top": 146,
+					"width": 184,
+					"height": 30,
+					"text": "",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"shortcutAccel": true,
+					"shortcutKey": "3",
+					"focusable": false
+				},
+				"navbar_4": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 180,
+					"width": 4,
+					"height": 30,
+					"borderRadius": 0
+				},
+				"navt_4": {
+					"type": "text",
+					"left": 22,
+					"top": 186,
+					"width": 160,
+					"height": 20,
+					"text": "Shipments",
+					"fontSize": 14
+				},
+				"nav_4": {
+					"type": "button",
+					"left": 8,
+					"top": 180,
+					"width": 184,
+					"height": 30,
+					"text": "",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"shortcutAccel": true,
+					"shortcutKey": "4",
+					"focusable": false
+				},
+				"navbar_5": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 214,
+					"width": 4,
+					"height": 30,
+					"borderRadius": 0
+				},
+				"navt_5": {
+					"type": "text",
+					"left": 22,
+					"top": 220,
+					"width": 160,
+					"height": 20,
+					"text": "Distribution",
+					"fontSize": 14
+				},
+				"nav_5": {
+					"type": "button",
+					"left": 8,
+					"top": 214,
+					"width": 184,
+					"height": 30,
+					"text": "",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"shortcutAccel": true,
+					"shortcutKey": "5",
+					"focusable": false
+				},
+				"navbar_6": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 248,
+					"width": 4,
+					"height": 30,
+					"borderRadius": 0
+				},
+				"navt_6": {
+					"type": "text",
+					"left": 22,
+					"top": 254,
+					"width": 160,
+					"height": 20,
+					"text": "Donors",
+					"fontSize": 14
+				},
+				"nav_6": {
+					"type": "button",
+					"left": 8,
+					"top": 248,
+					"width": 184,
+					"height": 30,
+					"text": "",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"shortcutAccel": true,
+					"shortcutKey": "6",
+					"focusable": false
+				},
+				"navbar_7": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 282,
+					"width": 4,
+					"height": 30,
+					"borderRadius": 0
+				},
+				"navt_7": {
+					"type": "text",
+					"left": 22,
+					"top": 288,
+					"width": 160,
+					"height": 20,
+					"text": "Search",
+					"fontSize": 14
+				},
+				"nav_7": {
+					"type": "button",
+					"left": 8,
+					"top": 282,
+					"width": 184,
+					"height": 30,
+					"text": "",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"shortcutAccel": true,
+					"shortcutKey": "7",
+					"focusable": false
+				},
+				"navbar_8": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 316,
+					"width": 4,
+					"height": 30,
+					"borderRadius": 0
+				},
+				"navt_8": {
+					"type": "text",
+					"left": 22,
+					"top": 322,
+					"width": 160,
+					"height": 20,
+					"text": "Settings",
+					"fontSize": 14
+				},
+				"nav_8": {
+					"type": "button",
+					"left": 8,
+					"top": 316,
+					"width": 184,
+					"height": 30,
+					"text": "",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"shortcutAccel": true,
+					"shortcutKey": "8",
+					"focusable": false
+				},
+				"btn_tour": {
+					"type": "button",
+					"left": 16,
+					"top": 366,
+					"width": 168,
+					"height": 28,
+					"text": "Guided tour",
+					"events": [
+						"onClick"
+					]
+				},
+				"stx_tourtitle": {
+					"type": "input",
+					"left": 12,
+					"top": 366,
+					"width": 178,
+					"height": 38,
+					"dataSource": "Form.tourTitle",
+					"fontSize": 13,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"fontWeight": "bold"
+				},
+				"smu_tourtext": {
+					"type": "input",
+					"left": 12,
+					"top": 408,
+					"width": 178,
+					"height": 260,
+					"dataSource": "Form.tourText",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"btn_tourdo": {
+					"type": "button",
+					"left": 12,
+					"top": 682,
+					"width": 176,
+					"height": 28,
+					"text": "Do it for me",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_tourback": {
+					"type": "button",
+					"left": 16,
+					"top": 716,
+					"width": 80,
+					"height": 28,
+					"text": "Back",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_tournext": {
+					"type": "button",
+					"left": 104,
+					"top": 716,
+					"width": 80,
+					"height": 28,
+					"text": "Next",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_tourend": {
+					"type": "button",
+					"left": 16,
+					"top": 750,
+					"width": 168,
+					"height": 28,
+					"text": "End tour",
+					"events": [
+						"onClick"
+					]
+				},
+				"tx_title": {
+					"type": "input",
+					"left": 212,
+					"top": 10,
+					"width": 500,
+					"height": 30,
+					"dataSource": "Form.title",
+					"fontSize": 22,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"mu_crumb": {
+					"type": "input",
+					"left": 212,
+					"top": 42,
+					"width": 640,
+					"height": 18,
+					"dataSource": "Form.crumb",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden"
+				},
+				"in_global": {
+					"type": "input",
+					"left": 912,
+					"top": 20,
+					"width": 252,
+					"height": 22,
+					"dataSource": "Form.globalText",
+					"dataSourceTypeHint": "text",
+					"placeholder": "Search requests, lots, trucks…",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"btn_global": {
+					"type": "button",
+					"left": 1172,
+					"top": 17,
+					"width": 92,
+					"height": 28,
+					"text": "Search",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"card_t1": {
+					"type": "rectangle",
+					"left": 216,
+					"top": 68,
+					"width": 200,
+					"height": 74,
+					"borderRadius": 10
+				},
+				"mu_t1": {
+					"type": "text",
+					"left": 230,
+					"top": 76,
+					"width": 180,
+					"height": 18,
+					"text": "Kits still needed",
+					"fontSize": 12
+				},
+				"tx_t1": {
+					"type": "input",
+					"left": 226,
+					"top": 96,
+					"width": 184,
+					"height": 38,
+					"dataSource": "Form.tile1",
+					"fontSize": 27,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"card_t2": {
+					"type": "rectangle",
+					"left": 428,
+					"top": 68,
+					"width": 200,
+					"height": 74,
+					"borderRadius": 10
+				},
+				"mu_t2": {
+					"type": "text",
+					"left": 442,
+					"top": 76,
+					"width": 180,
+					"height": 18,
+					"text": "Demand delivered",
+					"fontSize": 12
+				},
+				"tx_t2": {
+					"type": "input",
+					"left": 438,
+					"top": 96,
+					"width": 184,
+					"height": 38,
+					"dataSource": "Form.tile2",
+					"fontSize": 27,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"card_t3": {
+					"type": "rectangle",
+					"left": 640,
+					"top": 68,
+					"width": 200,
+					"height": 74,
+					"borderRadius": 10
+				},
+				"mu_t3": {
+					"type": "text",
+					"left": 654,
+					"top": 76,
+					"width": 180,
+					"height": 18,
+					"text": "Trucks on the road",
+					"fontSize": 12
+				},
+				"tx_t3": {
+					"type": "input",
+					"left": 650,
+					"top": 96,
+					"width": 184,
+					"height": 38,
+					"dataSource": "Form.tile3",
+					"fontSize": 27,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"card_t4": {
+					"type": "rectangle",
+					"left": 852,
+					"top": 68,
+					"width": 200,
+					"height": 74,
+					"borderRadius": 10
+				},
+				"mu_t4": {
+					"type": "text",
+					"left": 866,
+					"top": 76,
+					"width": 180,
+					"height": 18,
+					"text": "Lots expiring in 60 days",
+					"fontSize": 12
+				},
+				"tx_t4": {
+					"type": "input",
+					"left": 862,
+					"top": 96,
+					"width": 184,
+					"height": 38,
+					"dataSource": "Form.tile4",
+					"fontSize": 27,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"card_t5": {
+					"type": "rectangle",
+					"left": 1064,
+					"top": 68,
+					"width": 200,
+					"height": 74,
+					"borderRadius": 10
+				},
+				"mu_t5": {
+					"type": "text",
+					"left": 1078,
+					"top": 76,
+					"width": 180,
+					"height": 18,
+					"text": "Households served",
+					"fontSize": 12
+				},
+				"tx_t5": {
+					"type": "input",
+					"left": 1074,
+					"top": 96,
+					"width": 184,
+					"height": 38,
+					"dataSource": "Form.tile5",
+					"fontSize": 27,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"pic_pipe": {
+					"type": "input",
+					"left": 216,
+					"top": 150,
+					"width": 1048,
+					"height": 54,
+					"dataSource": "Form.pipePic",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "truncatedTopLeft",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"events": [
+						"onClick"
+					]
+				},
+				"card_map": {
+					"type": "rectangle",
+					"left": 216,
+					"top": 214,
+					"width": 664,
+					"height": 570,
+					"borderRadius": 10
+				},
+				"tx_hmap": {
+					"type": "text",
+					"left": 232,
+					"top": 224,
+					"width": 620,
+					"height": 20,
+					"text": "Relief map — click a site, truck or store",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"pic_map": {
+					"type": "input",
+					"left": 224,
+					"top": 250,
+					"width": 648,
+					"height": 510,
+					"dataSource": "Form.mapPic",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "truncatedTopLeft",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"events": [
+						"onClick"
+					]
+				},
+				"card_alerts": {
+					"type": "rectangle",
+					"left": 892,
+					"top": 214,
+					"width": 372,
+					"height": 352,
+					"borderRadius": 10
+				},
+				"tx_halerts": {
+					"type": "text",
+					"left": 906,
+					"top": 224,
+					"width": 344,
+					"height": 20,
+					"text": "Exception centre — double-click to act",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"lb_alerts": {
+					"type": "listbox",
+					"left": 898,
+					"top": 250,
+					"width": 360,
+					"height": 310,
+					"listboxType": "collection",
+					"dataSource": "Form.alerts",
+					"currentItemSource": "Form.alert",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_alerts_c0",
+							"dataSource": "This.severity",
+							"width": 88,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_alerts_h0",
+								"text": "Type"
+							}
+						},
+						{
+							"name": "lb_alerts_c1",
+							"dataSource": "This.title",
+							"width": 190,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_alerts_h1",
+								"text": "What"
+							}
+						},
+						{
+							"name": "lb_alerts_c2",
+							"dataSource": "This.detail",
+							"width": 320,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_alerts_h2",
+								"text": "Detail"
+							}
+						}
+					]
+				},
+				"card_news": {
+					"type": "rectangle",
+					"left": 892,
+					"top": 576,
+					"width": 372,
+					"height": 208,
+					"borderRadius": 10
+				},
+				"tx_hnews": {
+					"type": "text",
+					"left": 906,
+					"top": 586,
+					"width": 344,
+					"height": 20,
+					"text": "Situation bulletins",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"lb_bulletins": {
+					"type": "listbox",
+					"left": 898,
+					"top": 610,
+					"width": 360,
+					"height": 148,
+					"listboxType": "collection",
+					"dataSource": "Form.bulletins",
+					"currentItemSource": "Form.bulletin",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_bulletins_c0",
+							"dataSource": "This.date",
+							"width": 84,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_bulletins_h0",
+								"text": "Published"
+							}
+						},
+						{
+							"name": "lb_bulletins_c1",
+							"dataSource": "This.title",
+							"width": 276,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_bulletins_h1",
+								"text": "Title (double-click opens)"
+							}
+						}
+					]
+				},
+				"mu_news": {
+					"type": "input",
+					"left": 902,
+					"top": 762,
+					"width": 350,
+					"height": 18,
+					"dataSource": "Form.bulletinSource",
+					"fontSize": 10,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden"
+				}
+			}
+		},
+		{
+			"objects": {
+				"dd_wh": {
+					"type": "dropdown",
+					"left": 216,
+					"top": 70,
+					"width": 230,
+					"height": 24,
+					"dataSource": "Form.ddWarehouse",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"dd_lotstatus": {
+					"type": "dropdown",
+					"left": 454,
+					"top": 70,
+					"width": 140,
+					"height": 24,
+					"dataSource": "Form.ddLotStatus",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"dd_order": {
+					"type": "dropdown",
+					"left": 606,
+					"top": 70,
+					"width": 320,
+					"height": 24,
+					"dataSource": "Form.ddOrder",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"btn_receive": {
+					"type": "button",
+					"left": 934,
+					"top": 68,
+					"width": 140,
+					"height": 28,
+					"text": "Receive order",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_gift": {
+					"type": "button",
+					"left": 1082,
+					"top": 68,
+					"width": 182,
+					"height": 28,
+					"text": "Receive donated goods…",
+					"events": [
+						"onClick"
+					]
+				},
+				"lb_position": {
+					"type": "listbox",
+					"left": 216,
+					"top": 104,
+					"width": 520,
+					"height": 194,
+					"listboxType": "collection",
+					"dataSource": "Form.position",
+					"currentItemSource": "Form.positionItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_position_c0",
+							"dataSource": "This.item",
+							"width": 200,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_position_h0",
+								"text": "Item"
+							}
+						},
+						{
+							"name": "lb_position_c1",
+							"dataSource": "This.onHand",
+							"width": 70,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_position_h1",
+								"text": "On hand"
+							}
+						},
+						{
+							"name": "lb_position_c2",
+							"dataSource": "This.reserved",
+							"width": 70,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_position_h2",
+								"text": "Reserved"
+							}
+						},
+						{
+							"name": "lb_position_c3",
+							"dataSource": "This.free",
+							"width": 70,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_position_h3",
+								"text": "Free"
+							}
+						},
+						{
+							"name": "lb_position_c4",
+							"dataSource": "This.held",
+							"width": 50,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_position_h4",
+								"text": "Held"
+							}
+						},
+						{
+							"name": "lb_position_c5",
+							"dataSource": "This.expiring",
+							"width": 56,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_position_h5",
+								"text": "≤60 d"
+							}
+						}
+					]
+				},
+				"card_expiry": {
+					"type": "rectangle",
+					"left": 748,
+					"top": 104,
+					"width": 516,
+					"height": 194,
+					"borderRadius": 10
+				},
+				"tx_hexp": {
+					"type": "text",
+					"left": 764,
+					"top": 114,
+					"width": 480,
+					"height": 20,
+					"text": "Units by remaining shelf life (lots in view)",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"pic_expiry": {
+					"type": "input",
+					"left": 756,
+					"top": 144,
+					"width": 500,
+					"height": 140,
+					"dataSource": "Form.expiryPic",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "truncatedTopLeft",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"events": []
+				},
+				"lb_lots": {
+					"type": "listbox",
+					"left": 216,
+					"top": 310,
+					"width": 660,
+					"height": 440,
+					"listboxType": "collection",
+					"dataSource": "Form.lots",
+					"currentItemSource": "Form.lotItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_lots_c0",
+							"dataSource": "This.lotNo",
+							"width": 76,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_lots_h0",
+								"text": "Lot"
+							}
+						},
+						{
+							"name": "lb_lots_c1",
+							"dataSource": "This.item",
+							"width": 190,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_lots_h1",
+								"text": "Item"
+							}
+						},
+						{
+							"name": "lb_lots_c2",
+							"dataSource": "This.store",
+							"width": 80,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_lots_h2",
+								"text": "Store"
+							}
+						},
+						{
+							"name": "lb_lots_c3",
+							"dataSource": "This.onHand",
+							"width": 64,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_lots_h3",
+								"text": "On hand"
+							}
+						},
+						{
+							"name": "lb_lots_c4",
+							"dataSource": "This.free",
+							"width": 56,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_lots_h4",
+								"text": "Free"
+							}
+						},
+						{
+							"name": "lb_lots_c5",
+							"dataSource": "This.expiry",
+							"width": 92,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_lots_h5",
+								"text": "Expiry"
+							}
+						},
+						{
+							"name": "lb_lots_c6",
+							"dataSource": "This.status",
+							"width": 90,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_lots_h6",
+								"text": "Status"
+							}
+						}
+					]
+				},
+				"ac_stock": {
+					"type": "input",
+					"left": 216,
+					"top": 756,
+					"width": 660,
+					"height": 36,
+					"dataSource": "Form.stockMessage",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"card_lot": {
+					"type": "rectangle",
+					"left": 888,
+					"top": 310,
+					"width": 376,
+					"height": 474,
+					"borderRadius": 10
+				},
+				"tx_lot": {
+					"type": "input",
+					"left": 900,
+					"top": 318,
+					"width": 354,
+					"height": 20,
+					"dataSource": "Form.lotTitle",
+					"fontSize": 14,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"tx_lotfacts": {
+					"type": "input",
+					"left": 900,
+					"top": 342,
+					"width": 354,
+					"height": 112,
+					"dataSource": "Form.lotFacts",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"lb_ledger": {
+					"type": "listbox",
+					"left": 896,
+					"top": 458,
+					"width": 360,
+					"height": 248,
+					"listboxType": "collection",
+					"dataSource": "Form.ledger",
+					"currentItemSource": "Form.ledgerItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_ledger_c0",
+							"dataSource": "This.date",
+							"width": 130,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ledger_h0",
+								"text": "Date / site"
+							}
+						},
+						{
+							"name": "lb_ledger_c1",
+							"dataSource": "This.kind",
+							"width": 90,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ledger_h1",
+								"text": "Movement"
+							}
+						},
+						{
+							"name": "lb_ledger_c2",
+							"dataSource": "This.qty",
+							"width": 56,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ledger_h2",
+								"text": "Units"
+							}
+						},
+						{
+							"name": "lb_ledger_c3",
+							"dataSource": "This.ref",
+							"width": 80,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ledger_h3",
+								"text": "Ref."
+							}
+						}
+					]
+				},
+				"btn_quarantine": {
+					"type": "button",
+					"left": 898,
+					"top": 714,
+					"width": 116,
+					"height": 28,
+					"text": "Quarantine…",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_block": {
+					"type": "button",
+					"left": 1018,
+					"top": 714,
+					"width": 116,
+					"height": 28,
+					"text": "Block…",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_release": {
+					"type": "button",
+					"left": 1138,
+					"top": 714,
+					"width": 116,
+					"height": 28,
+					"text": "Release",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_writeoff": {
+					"type": "button",
+					"left": 898,
+					"top": 748,
+					"width": 176,
+					"height": 28,
+					"text": "Write off…",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_trace": {
+					"type": "button",
+					"left": 1078,
+					"top": 748,
+					"width": 176,
+					"height": 28,
+					"text": "Trace dossier PDF…",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"dd_simwh": {
+					"type": "dropdown",
+					"left": 216,
+					"top": 70,
+					"width": 230,
+					"height": 24,
+					"dataSource": "Form.ddSimWh",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"dd_policy": {
+					"type": "dropdown",
+					"left": 454,
+					"top": 70,
+					"width": 210,
+					"height": 24,
+					"dataSource": "Form.ddPolicy",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"btn_simulate": {
+					"type": "button",
+					"left": 672,
+					"top": 68,
+					"width": 100,
+					"height": 28,
+					"text": "Simulate",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_commit": {
+					"type": "button",
+					"left": 778,
+					"top": 68,
+					"width": 150,
+					"height": 28,
+					"text": "Commit allocation",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_decview": {
+					"type": "button",
+					"left": 934,
+					"top": 68,
+					"width": 160,
+					"height": 28,
+					"text": "Preview decision",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_decision": {
+					"type": "button",
+					"left": 1100,
+					"top": 68,
+					"width": 164,
+					"height": 28,
+					"text": "Decision PDF…",
+					"events": [
+						"onClick"
+					]
+				},
+				"mu_policy": {
+					"type": "input",
+					"left": 216,
+					"top": 100,
+					"width": 1048,
+					"height": 20,
+					"dataSource": "Form.policyText",
+					"fontSize": 11,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"tx_sim": {
+					"type": "input",
+					"left": 216,
+					"top": 122,
+					"width": 680,
+					"height": 22,
+					"dataSource": "Form.simSummary",
+					"fontSize": 15,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"lb_sim": {
+					"type": "listbox",
+					"left": 216,
+					"top": 148,
+					"width": 680,
+					"height": 336,
+					"listboxType": "collection",
+					"dataSource": "Form.simRows",
+					"currentItemSource": "Form.simItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_sim_c0",
+							"dataSource": "This.centre",
+							"width": 150,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_sim_h0",
+								"text": "Site"
+							}
+						},
+						{
+							"name": "lb_sim_c1",
+							"dataSource": "This.kit",
+							"width": 130,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_sim_h1",
+								"text": "Package"
+							}
+						},
+						{
+							"name": "lb_sim_c2",
+							"dataSource": "This.score",
+							"width": 46,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_sim_h2",
+								"text": "Score"
+							}
+						},
+						{
+							"name": "lb_sim_c3",
+							"dataSource": "This.wanted",
+							"width": 54,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_sim_h3",
+								"text": "Wanted"
+							}
+						},
+						{
+							"name": "lb_sim_c4",
+							"dataSource": "This.kits",
+							"width": 46,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_sim_h4",
+								"text": "Given"
+							}
+						},
+						{
+							"name": "lb_sim_c5",
+							"dataSource": "This.reason",
+							"width": 250,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_sim_h5",
+								"text": "Outcome"
+							}
+						}
+					]
+				},
+				"card_cov": {
+					"type": "rectangle",
+					"left": 904,
+					"top": 122,
+					"width": 360,
+					"height": 362,
+					"borderRadius": 10
+				},
+				"pic_cov": {
+					"type": "input",
+					"left": 908,
+					"top": 130,
+					"width": 352,
+					"height": 348,
+					"dataSource": "Form.coveragePic",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "truncatedTopLeft",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"events": []
+				},
+				"ac_alloc": {
+					"type": "input",
+					"left": 216,
+					"top": 490,
+					"width": 1048,
+					"height": 34,
+					"dataSource": "Form.allocMessage",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"tx_hshort": {
+					"type": "text",
+					"left": 216,
+					"top": 528,
+					"width": 300,
+					"height": 20,
+					"text": "Demand against free stock",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"btn_ordergap": {
+					"type": "button",
+					"left": 364,
+					"top": 756,
+					"width": 160,
+					"height": 28,
+					"text": "Order the gap…",
+					"events": [
+						"onClick"
+					]
+				},
+				"lb_short": {
+					"type": "listbox",
+					"left": 216,
+					"top": 552,
+					"width": 420,
+					"height": 198,
+					"listboxType": "collection",
+					"dataSource": "Form.shortages",
+					"currentItemSource": "Form.shortItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_short_c0",
+							"dataSource": "This.item",
+							"width": 190,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_short_h0",
+								"text": "Item"
+							}
+						},
+						{
+							"name": "lb_short_c1",
+							"dataSource": "This.demand",
+							"width": 70,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_short_h1",
+								"text": "Demand"
+							}
+						},
+						{
+							"name": "lb_short_c2",
+							"dataSource": "This.free",
+							"width": 70,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_short_h2",
+								"text": "Free"
+							}
+						},
+						{
+							"name": "lb_short_c3",
+							"dataSource": "This.gap",
+							"width": 70,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_short_h3",
+								"text": "Gap"
+							}
+						}
+					]
+				},
+				"dd_reqstatus": {
+					"type": "dropdown",
+					"left": 648,
+					"top": 524,
+					"width": 180,
+					"height": 24,
+					"dataSource": "Form.ddReqStatus",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"btn_newreq": {
+					"type": "button",
+					"left": 900,
+					"top": 522,
+					"width": 130,
+					"height": 28,
+					"text": "New request…",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_approve": {
+					"type": "button",
+					"left": 1036,
+					"top": 522,
+					"width": 110,
+					"height": 28,
+					"text": "Approve",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_reqcancel": {
+					"type": "button",
+					"left": 1152,
+					"top": 522,
+					"width": 112,
+					"height": 28,
+					"text": "Cancel…",
+					"events": [
+						"onClick"
+					]
+				},
+				"lb_requests": {
+					"type": "listbox",
+					"left": 648,
+					"top": 552,
+					"width": 616,
+					"height": 232,
+					"listboxType": "collection",
+					"dataSource": "Form.requests",
+					"currentItemSource": "Form.requestItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_requests_c0",
+							"dataSource": "This.ref",
+							"width": 68,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_requests_h0",
+								"text": "Ref."
+							}
+						},
+						{
+							"name": "lb_requests_c1",
+							"dataSource": "This.centre",
+							"width": 140,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_requests_h1",
+								"text": "Site"
+							}
+						},
+						{
+							"name": "lb_requests_c2",
+							"dataSource": "This.kit",
+							"width": 120,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_requests_h2",
+								"text": "Package"
+							}
+						},
+						{
+							"name": "lb_requests_c3",
+							"dataSource": "This.kits",
+							"width": 40,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_requests_h3",
+								"text": "Kits"
+							}
+						},
+						{
+							"name": "lb_requests_c4",
+							"dataSource": "This.left",
+							"width": 42,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_requests_h4",
+								"text": "Open"
+							}
+						},
+						{
+							"name": "lb_requests_c5",
+							"dataSource": "This.urgency",
+							"width": 36,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_requests_h5",
+								"text": "Urg."
+							}
+						},
+						{
+							"name": "lb_requests_c6",
+							"dataSource": "This.due",
+							"width": 84,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_requests_h6",
+								"text": "Needed by"
+							}
+						},
+						{
+							"name": "lb_requests_c7",
+							"dataSource": "This.status",
+							"width": 100,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_requests_h7",
+								"text": "Status"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"dd_shstatus": {
+					"type": "dropdown",
+					"left": 216,
+					"top": 70,
+					"width": 180,
+					"height": 24,
+					"dataSource": "Form.ddShStatus",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"dd_loadwh": {
+					"type": "dropdown",
+					"left": 660,
+					"top": 70,
+					"width": 230,
+					"height": 24,
+					"dataSource": "Form.ddLoadWh",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"btn_consolidate": {
+					"type": "button",
+					"left": 898,
+					"top": 68,
+					"width": 220,
+					"height": 28,
+					"text": "Consolidate into truck loads",
+					"events": [
+						"onClick"
+					]
+				},
+				"lb_ships": {
+					"type": "listbox",
+					"left": 216,
+					"top": 104,
+					"width": 430,
+					"height": 680,
+					"listboxType": "collection",
+					"dataSource": "Form.shipments",
+					"currentItemSource": "Form.shipmentItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_ships_c0",
+							"dataSource": "This.ref",
+							"width": 66,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ships_h0",
+								"text": "Ref."
+							}
+						},
+						{
+							"name": "lb_ships_c1",
+							"dataSource": "This.status",
+							"width": 78,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ships_h1",
+								"text": "Status"
+							}
+						},
+						{
+							"name": "lb_ships_c2",
+							"dataSource": "This.store",
+							"width": 74,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ships_h2",
+								"text": "From"
+							}
+						},
+						{
+							"name": "lb_ships_c3",
+							"dataSource": "This.truck",
+							"width": 90,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ships_h3",
+								"text": "Truck"
+							}
+						},
+						{
+							"name": "lb_ships_c4",
+							"dataSource": "This.stops",
+							"width": 240,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_ships_h4",
+								"text": "Stops"
+							}
+						}
+					]
+				},
+				"card_ship": {
+					"type": "rectangle",
+					"left": 660,
+					"top": 104,
+					"width": 604,
+					"height": 680,
+					"borderRadius": 10
+				},
+				"tx_sh": {
+					"type": "input",
+					"left": 674,
+					"top": 114,
+					"width": 576,
+					"height": 24,
+					"dataSource": "Form.shTitle",
+					"fontSize": 17,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"mu_sh": {
+					"type": "input",
+					"left": 674,
+					"top": 142,
+					"width": 576,
+					"height": 34,
+					"dataSource": "Form.shSub",
+					"fontSize": 11,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"pic_ship": {
+					"type": "input",
+					"left": 662,
+					"top": 180,
+					"width": 600,
+					"height": 96,
+					"dataSource": "Form.shPic",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "truncatedTopLeft",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"events": []
+				},
+				"lb_shlines": {
+					"type": "listbox",
+					"left": 668,
+					"top": 286,
+					"width": 588,
+					"height": 250,
+					"listboxType": "collection",
+					"dataSource": "Form.shLines",
+					"currentItemSource": "Form.shLine",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_shlines_c0",
+							"dataSource": "This.stop",
+							"width": 36,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_shlines_h0",
+								"text": "Stop"
+							}
+						},
+						{
+							"name": "lb_shlines_c1",
+							"dataSource": "This.centre",
+							"width": 150,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_shlines_h1",
+								"text": "Site"
+							}
+						},
+						{
+							"name": "lb_shlines_c2",
+							"dataSource": "This.kit",
+							"width": 130,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_shlines_h2",
+								"text": "Package"
+							}
+						},
+						{
+							"name": "lb_shlines_c3",
+							"dataSource": "This.planned",
+							"width": 54,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_shlines_h3",
+								"text": "Loaded"
+							}
+						},
+						{
+							"name": "lb_shlines_c4",
+							"dataSource": "This.received",
+							"width": 62,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_shlines_h4",
+								"text": "Received"
+							}
+						},
+						{
+							"name": "lb_shlines_c5",
+							"dataSource": "This.reason",
+							"width": 200,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_shlines_h5",
+								"text": "Shortage reason"
+							}
+						}
+					]
+				},
+				"tx_risk": {
+					"type": "input",
+					"left": 674,
+					"top": 544,
+					"width": 576,
+					"height": 52,
+					"dataSource": "Form.shRisk",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"dd_vol": {
+					"type": "dropdown",
+					"left": 672,
+					"top": 604,
+					"width": 410,
+					"height": 24,
+					"dataSource": "Form.ddVolunteer",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"btn_assign": {
+					"type": "button",
+					"left": 1090,
+					"top": 602,
+					"width": 162,
+					"height": 28,
+					"text": "Assign driver",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_advance": {
+					"type": "button",
+					"left": 672,
+					"top": 642,
+					"width": 220,
+					"height": 32,
+					"text": "Advance",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_shcancel": {
+					"type": "button",
+					"left": 900,
+					"top": 642,
+					"width": 120,
+					"height": 32,
+					"text": "Cancel load…",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_waybillview": {
+					"type": "button",
+					"left": 672,
+					"top": 682,
+					"width": 180,
+					"height": 28,
+					"text": "Preview waybill",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_waybill": {
+					"type": "button",
+					"left": 860,
+					"top": 682,
+					"width": 160,
+					"height": 28,
+					"text": "Waybill PDF…",
+					"events": [
+						"onClick"
+					]
+				},
+				"ac_sh": {
+					"type": "input",
+					"left": 674,
+					"top": 720,
+					"width": 576,
+					"height": 56,
+					"dataSource": "Form.shMessage",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				}
+			}
+		},
+		{
+			"objects": {
+				"lb_centres": {
+					"type": "listbox",
+					"left": 216,
+					"top": 72,
+					"width": 300,
+					"height": 674,
+					"listboxType": "collection",
+					"dataSource": "Form.centres",
+					"currentItemSource": "Form.centreItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_centres_c0",
+							"dataSource": "This.name",
+							"width": 178,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_centres_h0",
+								"text": "Distribution site"
+							}
+						},
+						{
+							"name": "lb_centres_c1",
+							"dataSource": "This.access",
+							"width": 62,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_centres_h1",
+								"text": "Access"
+							}
+						},
+						{
+							"name": "lb_centres_c2",
+							"dataSource": "This.open",
+							"width": 46,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_centres_h2",
+								"text": "Open"
+							}
+						}
+					]
+				},
+				"btn_newcentre": {
+					"type": "button",
+					"left": 216,
+					"top": 756,
+					"width": 180,
+					"height": 28,
+					"text": "Register a site…",
+					"events": [
+						"onClick"
+					]
+				},
+				"tx_c": {
+					"type": "input",
+					"left": 528,
+					"top": 70,
+					"width": 736,
+					"height": 26,
+					"dataSource": "Form.cTitle",
+					"fontSize": 19,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"mu_c": {
+					"type": "input",
+					"left": 528,
+					"top": 100,
+					"width": 736,
+					"height": 36,
+					"dataSource": "Form.cFacts",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"lb_recon": {
+					"type": "listbox",
+					"left": 528,
+					"top": 142,
+					"width": 736,
+					"height": 156,
+					"listboxType": "collection",
+					"dataSource": "Form.recon",
+					"currentItemSource": "Form.reconItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_recon_c0",
+							"dataSource": "This.kit",
+							"width": 270,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_recon_h0",
+								"text": "Relief package"
+							}
+						},
+						{
+							"name": "lb_recon_c1",
+							"dataSource": "This.received",
+							"width": 110,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_recon_h1",
+								"text": "Received"
+							}
+						},
+						{
+							"name": "lb_recon_c2",
+							"dataSource": "This.distributed",
+							"width": 110,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_recon_h2",
+								"text": "Handed out"
+							}
+						},
+						{
+							"name": "lb_recon_c3",
+							"dataSource": "This.lost",
+							"width": 90,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_recon_h3",
+								"text": "Lost"
+							}
+						},
+						{
+							"name": "lb_recon_c4",
+							"dataSource": "This.stock",
+							"width": 130,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_recon_h4",
+								"text": "In stock"
+							}
+						}
+					]
+				},
+				"tx_q": {
+					"type": "input",
+					"left": 528,
+					"top": 308,
+					"width": 500,
+					"height": 22,
+					"dataSource": "Form.queueTitle",
+					"fontSize": 13,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"dd_distkit": {
+					"type": "dropdown",
+					"left": 1034,
+					"top": 306,
+					"width": 230,
+					"height": 24,
+					"dataSource": "Form.ddDistKit",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"lb_queue": {
+					"type": "listbox",
+					"left": 528,
+					"top": 336,
+					"width": 736,
+					"height": 360,
+					"listboxType": "collection",
+					"dataSource": "Form.queue",
+					"currentItemSource": "Form.queueItem",
+					"selectionMode": "multiple",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_queue_c0",
+							"dataSource": "This.code",
+							"width": 110,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_queue_h0",
+								"text": "Household"
+							}
+						},
+						{
+							"name": "lb_queue_c1",
+							"dataSource": "This.members",
+							"width": 70,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_queue_h1",
+								"text": "People"
+							}
+						},
+						{
+							"name": "lb_queue_c2",
+							"dataSource": "This.flags",
+							"width": 440,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_queue_h2",
+								"text": "Vulnerability"
+							}
+						},
+						{
+							"name": "lb_queue_c3",
+							"dataSource": "This.points",
+							"width": 80,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_queue_h3",
+								"text": "Points"
+							}
+						}
+					],
+					"selectedItemsSource": "Form.picked"
+				},
+				"btn_top": {
+					"type": "button",
+					"left": 528,
+					"top": 706,
+					"width": 180,
+					"height": 28,
+					"text": "Select up to stock",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_distribute": {
+					"type": "button",
+					"left": 716,
+					"top": 706,
+					"width": 190,
+					"height": 28,
+					"text": "Record distribution",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_loss": {
+					"type": "button",
+					"left": 914,
+					"top": 706,
+					"width": 120,
+					"height": 28,
+					"text": "Report loss…",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_report": {
+					"type": "button",
+					"left": 1040,
+					"top": 706,
+					"width": 224,
+					"height": 28,
+					"text": "Accountability report PDF…",
+					"events": [
+						"onClick"
+					]
+				},
+				"ac_dist": {
+					"type": "input",
+					"left": 528,
+					"top": 742,
+					"width": 736,
+					"height": 42,
+					"dataSource": "Form.distMessage",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				}
+			}
+		},
+		{
+			"objects": {
+				"lb_donors": {
+					"type": "listbox",
+					"left": 216,
+					"top": 72,
+					"width": 340,
+					"height": 712,
+					"listboxType": "collection",
+					"dataSource": "Form.donors",
+					"currentItemSource": "Form.donorItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_donors_c0",
+							"dataSource": "This.name",
+							"width": 170,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_donors_h0",
+								"text": "Donor"
+							}
+						},
+						{
+							"name": "lb_donors_c1",
+							"dataSource": "This.type",
+							"width": 80,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_donors_h1",
+								"text": "Type"
+							}
+						},
+						{
+							"name": "lb_donors_c2",
+							"dataSource": "This.givenText",
+							"width": 90,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_donors_h2",
+								"text": "Given"
+							}
+						}
+					]
+				},
+				"tx_dn": {
+					"type": "input",
+					"left": 572,
+					"top": 70,
+					"width": 690,
+					"height": 26,
+					"dataSource": "Form.dnTitle",
+					"fontSize": 19,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"card_d1": {
+					"type": "rectangle",
+					"left": 572,
+					"top": 104,
+					"width": 165,
+					"height": 70,
+					"borderRadius": 10
+				},
+				"mu_d1": {
+					"type": "text",
+					"left": 584,
+					"top": 112,
+					"width": 150,
+					"height": 18,
+					"text": "Given",
+					"fontSize": 11
+				},
+				"tx_d1": {
+					"type": "input",
+					"left": 580,
+					"top": 132,
+					"width": 154,
+					"height": 32,
+					"dataSource": "Form.dnTile1",
+					"fontSize": 21,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"card_d2": {
+					"type": "rectangle",
+					"left": 747,
+					"top": 104,
+					"width": 165,
+					"height": 70,
+					"borderRadius": 10
+				},
+				"mu_d2": {
+					"type": "text",
+					"left": 759,
+					"top": 112,
+					"width": 150,
+					"height": 18,
+					"text": "Households reached",
+					"fontSize": 11
+				},
+				"tx_d2": {
+					"type": "input",
+					"left": 755,
+					"top": 132,
+					"width": 154,
+					"height": 32,
+					"dataSource": "Form.dnTile2",
+					"fontSize": 21,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"card_d3": {
+					"type": "rectangle",
+					"left": 922,
+					"top": 104,
+					"width": 165,
+					"height": 70,
+					"borderRadius": 10
+				},
+				"mu_d3": {
+					"type": "text",
+					"left": 934,
+					"top": 112,
+					"width": 150,
+					"height": 18,
+					"text": "People",
+					"fontSize": 11
+				},
+				"tx_d3": {
+					"type": "input",
+					"left": 930,
+					"top": 132,
+					"width": 154,
+					"height": 32,
+					"dataSource": "Form.dnTile3",
+					"fontSize": 21,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"card_d4": {
+					"type": "rectangle",
+					"left": 1097,
+					"top": 104,
+					"width": 165,
+					"height": 70,
+					"borderRadius": 10
+				},
+				"mu_d4": {
+					"type": "text",
+					"left": 1109,
+					"top": 112,
+					"width": 150,
+					"height": 18,
+					"text": "Kit equivalents",
+					"fontSize": 11
+				},
+				"tx_d4": {
+					"type": "input",
+					"left": 1105,
+					"top": 132,
+					"width": 154,
+					"height": 32,
+					"dataSource": "Form.dnTile4",
+					"fontSize": 21,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"mu_dfacts": {
+					"type": "input",
+					"left": 572,
+					"top": 182,
+					"width": 690,
+					"height": 34,
+					"dataSource": "Form.dnFacts",
+					"fontSize": 11,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"card_chart": {
+					"type": "rectangle",
+					"left": 572,
+					"top": 222,
+					"width": 692,
+					"height": 232,
+					"borderRadius": 10
+				},
+				"tx_hchart": {
+					"type": "text",
+					"left": 588,
+					"top": 232,
+					"width": 500,
+					"height": 20,
+					"text": "Where their kits reached households",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"pic_donor": {
+					"type": "input",
+					"left": 598,
+					"top": 260,
+					"width": 640,
+					"height": 184,
+					"dataSource": "Form.donorPic",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "truncatedTopLeft",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"events": []
+				},
+				"lb_gifts": {
+					"type": "listbox",
+					"left": 572,
+					"top": 466,
+					"width": 692,
+					"height": 244,
+					"listboxType": "collection",
+					"dataSource": "Form.gifts",
+					"currentItemSource": "Form.giftItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_gifts_c0",
+							"dataSource": "This.ref",
+							"width": 76,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_gifts_h0",
+								"text": "Gift"
+							}
+						},
+						{
+							"name": "lb_gifts_c1",
+							"dataSource": "This.date",
+							"width": 96,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_gifts_h1",
+								"text": "Date"
+							}
+						},
+						{
+							"name": "lb_gifts_c2",
+							"dataSource": "This.kind",
+							"width": 60,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_gifts_h2",
+								"text": "Kind"
+							}
+						},
+						{
+							"name": "lb_gifts_c3",
+							"dataSource": "This.amount",
+							"width": 100,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_gifts_h3",
+								"text": "Value"
+							}
+						},
+						{
+							"name": "lb_gifts_c4",
+							"dataSource": "This.note",
+							"width": 360,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_gifts_h4",
+								"text": "Note"
+							}
+						}
+					]
+				},
+				"btn_impactview": {
+					"type": "button",
+					"left": 572,
+					"top": 720,
+					"width": 180,
+					"height": 28,
+					"text": "Preview impact report",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_impact": {
+					"type": "button",
+					"left": 760,
+					"top": 720,
+					"width": 180,
+					"height": 28,
+					"text": "Impact report PDF…",
+					"events": [
+						"onClick"
+					]
+				},
+				"ac_donor": {
+					"type": "input",
+					"left": 950,
+					"top": 720,
+					"width": 312,
+					"height": 40,
+					"dataSource": "Form.donorMessage",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				}
+			}
+		},
+		{
+			"objects": {
+				"card_filters": {
+					"type": "rectangle",
+					"left": 216,
+					"top": 68,
+					"width": 1048,
+					"height": 116,
+					"borderRadius": 10
+				},
+				"mu_fq": {
+					"type": "text",
+					"left": 232,
+					"top": 76,
+					"width": 120,
+					"height": 16,
+					"text": "Text",
+					"fontSize": 11
+				},
+				"in_q": {
+					"type": "input",
+					"left": 232,
+					"top": 96,
+					"width": 230,
+					"height": 20,
+					"dataSource": "Form.q",
+					"dataSourceTypeHint": "text",
+					"placeholder": "site, ref, item, donor, household",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"mu_fk": {
+					"type": "text",
+					"left": 476,
+					"top": 76,
+					"width": 100,
+					"height": 16,
+					"text": "In",
+					"fontSize": 11
+				},
+				"dd_kind": {
+					"type": "dropdown",
+					"left": 476,
+					"top": 94,
+					"width": 130,
+					"height": 24,
+					"dataSource": "Form.ddKind",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_fs": {
+					"type": "text",
+					"left": 614,
+					"top": 76,
+					"width": 100,
+					"height": 16,
+					"text": "Status",
+					"fontSize": 11
+				},
+				"dd_status": {
+					"type": "dropdown",
+					"left": 614,
+					"top": 94,
+					"width": 130,
+					"height": 24,
+					"dataSource": "Form.ddStatus",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_fp": {
+					"type": "text",
+					"left": 752,
+					"top": 76,
+					"width": 100,
+					"height": 16,
+					"text": "Province",
+					"fontSize": 11
+				},
+				"dd_province": {
+					"type": "dropdown",
+					"left": 752,
+					"top": 94,
+					"width": 130,
+					"height": 24,
+					"dataSource": "Form.ddProvince",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_fu": {
+					"type": "text",
+					"left": 890,
+					"top": 76,
+					"width": 100,
+					"height": 16,
+					"text": "Urgency",
+					"fontSize": 11
+				},
+				"dd_urgency": {
+					"type": "dropdown",
+					"left": 890,
+					"top": 94,
+					"width": 122,
+					"height": 24,
+					"dataSource": "Form.ddUrgency",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"btn_run": {
+					"type": "button",
+					"left": 1134,
+					"top": 94,
+					"width": 118,
+					"height": 28,
+					"text": "Search",
+					"events": [
+						"onClick"
+					]
+				},
+				"mu_fsv": {
+					"type": "text",
+					"left": 232,
+					"top": 126,
+					"width": 120,
+					"height": 16,
+					"text": "Saved searches",
+					"fontSize": 11
+				},
+				"dd_saved": {
+					"type": "dropdown",
+					"left": 232,
+					"top": 144,
+					"width": 230,
+					"height": 24,
+					"dataSource": "Form.ddSaved",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_fh": {
+					"type": "text",
+					"left": 476,
+					"top": 126,
+					"width": 120,
+					"height": 16,
+					"text": "Recent",
+					"fontSize": 11
+				},
+				"dd_history": {
+					"type": "dropdown",
+					"left": 476,
+					"top": 144,
+					"width": 210,
+					"height": 24,
+					"dataSource": "Form.ddHistory",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_ff": {
+					"type": "text",
+					"left": 696,
+					"top": 126,
+					"width": 90,
+					"height": 16,
+					"text": "From",
+					"fontSize": 11
+				},
+				"in_from": {
+					"type": "input",
+					"left": 696,
+					"top": 146,
+					"width": 90,
+					"height": 20,
+					"dataSource": "Form.fromDate",
+					"dataSourceTypeHint": "date",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"mu_ft": {
+					"type": "text",
+					"left": 798,
+					"top": 126,
+					"width": 90,
+					"height": 16,
+					"text": "To",
+					"fontSize": 11
+				},
+				"in_to": {
+					"type": "input",
+					"left": 798,
+					"top": 146,
+					"width": 90,
+					"height": 20,
+					"dataSource": "Form.toDate",
+					"dataSourceTypeHint": "date",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"btn_save": {
+					"type": "button",
+					"left": 902,
+					"top": 142,
+					"width": 130,
+					"height": 28,
+					"text": "Save search…",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_clear": {
+					"type": "button",
+					"left": 1038,
+					"top": 142,
+					"width": 80,
+					"height": 28,
+					"text": "Clear",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_export": {
+					"type": "button",
+					"left": 1124,
+					"top": 142,
+					"width": 128,
+					"height": 28,
+					"text": "Export CSV…",
+					"events": [
+						"onClick"
+					]
+				},
+				"mu_count": {
+					"type": "input",
+					"left": 216,
+					"top": 192,
+					"width": 900,
+					"height": 18,
+					"dataSource": "Form.resultCount",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden"
+				},
+				"lb_results": {
+					"type": "listbox",
+					"left": 216,
+					"top": 214,
+					"width": 1048,
+					"height": 570,
+					"listboxType": "collection",
+					"dataSource": "Form.results",
+					"currentItemSource": "Form.result",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_results_c0",
+							"dataSource": "This.kind",
+							"width": 90,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_results_h0",
+								"text": "Kind"
+							}
+						},
+						{
+							"name": "lb_results_c1",
+							"dataSource": "This.title",
+							"width": 300,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_results_h1",
+								"text": "Record"
+							}
+						},
+						{
+							"name": "lb_results_c2",
+							"dataSource": "This.detail",
+							"width": 420,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_results_h2",
+								"text": "Context"
+							}
+						},
+						{
+							"name": "lb_results_c3",
+							"dataSource": "This.status",
+							"width": 120,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_results_h3",
+								"text": "Status"
+							}
+						},
+						{
+							"name": "lb_results_c4",
+							"dataSource": "This.when",
+							"width": 110,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_results_h4",
+								"text": "Date"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"card_pref": {
+					"type": "rectangle",
+					"left": 216,
+					"top": 68,
+					"width": 430,
+					"height": 440,
+					"borderRadius": 10
+				},
+				"tx_hpref": {
+					"type": "text",
+					"left": 232,
+					"top": 80,
+					"width": 300,
+					"height": 20,
+					"text": "Your preferences",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"mu_p0": {
+					"type": "text",
+					"left": 232,
+					"top": 116,
+					"width": 130,
+					"height": 18,
+					"text": "Appearance",
+					"fontSize": 12
+				},
+				"dd_pref0": {
+					"type": "dropdown",
+					"left": 370,
+					"top": 112,
+					"width": 250,
+					"height": 24,
+					"dataSource": "Form.ddAppearance",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_p1": {
+					"type": "text",
+					"left": 232,
+					"top": 150,
+					"width": 130,
+					"height": 18,
+					"text": "Theme",
+					"fontSize": 12
+				},
+				"dd_pref1": {
+					"type": "dropdown",
+					"left": 370,
+					"top": 146,
+					"width": 250,
+					"height": 24,
+					"dataSource": "Form.ddTheme",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_p2": {
+					"type": "text",
+					"left": 232,
+					"top": 184,
+					"width": 130,
+					"height": 18,
+					"text": "Accent",
+					"fontSize": 12
+				},
+				"dd_pref2": {
+					"type": "dropdown",
+					"left": 370,
+					"top": 180,
+					"width": 250,
+					"height": 24,
+					"dataSource": "Form.ddAccent",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_p3": {
+					"type": "text",
+					"left": 232,
+					"top": 218,
+					"width": 130,
+					"height": 18,
+					"text": "List density",
+					"fontSize": 12
+				},
+				"dd_pref3": {
+					"type": "dropdown",
+					"left": 370,
+					"top": 214,
+					"width": 250,
+					"height": 24,
+					"dataSource": "Form.ddDensity",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_p4": {
+					"type": "text",
+					"left": 232,
+					"top": 252,
+					"width": 130,
+					"height": 18,
+					"text": "Start on",
+					"fontSize": 12
+				},
+				"dd_pref4": {
+					"type": "dropdown",
+					"left": 370,
+					"top": 248,
+					"width": 250,
+					"height": 24,
+					"dataSource": "Form.ddLanding",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"mu_po": {
+					"type": "text",
+					"left": 232,
+					"top": 290,
+					"width": 130,
+					"height": 18,
+					"text": "Your name",
+					"fontSize": 12
+				},
+				"in_operator": {
+					"type": "input",
+					"left": 372,
+					"top": 290,
+					"width": 244,
+					"height": 20,
+					"dataSource": "Form.operator",
+					"dataSourceTypeHint": "text",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"cb_map": {
+					"type": "checkbox",
+					"left": 232,
+					"top": 324,
+					"width": 380,
+					"height": 20,
+					"text": "Show the relief map on Operations",
+					"dataSource": "Form.showMap",
+					"dataSourceTypeHint": "boolean",
+					"events": [
+						"onClick"
+					]
+				},
+				"cb_news": {
+					"type": "checkbox",
+					"left": 232,
+					"top": 350,
+					"width": 380,
+					"height": 20,
+					"text": "Show situation bulletins on Operations",
+					"dataSource": "Form.showBulletins",
+					"dataSourceTypeHint": "boolean",
+					"events": [
+						"onClick"
+					]
+				},
+				"tx_hdemo": {
+					"type": "text",
+					"left": 232,
+					"top": 396,
+					"width": 390,
+					"height": 20,
+					"text": "Demonstration data",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"mu_demo": {
+					"type": "input",
+					"left": 232,
+					"top": 420,
+					"width": 396,
+					"height": 34,
+					"dataSource": "\"Reset removes every business record, including yours, and reloads the synthetic operation.\"",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"btn_reset": {
+					"type": "button",
+					"left": 232,
+					"top": 464,
+					"width": 230,
+					"height": 28,
+					"text": "Reset demonstration data…",
+					"events": [
+						"onClick"
+					]
+				},
+				"card_feeds": {
+					"type": "rectangle",
+					"left": 658,
+					"top": 68,
+					"width": 606,
+					"height": 440,
+					"borderRadius": 10
+				},
+				"tx_hfeed": {
+					"type": "text",
+					"left": 674,
+					"top": 80,
+					"width": 400,
+					"height": 20,
+					"text": "External information",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"lb_feeds": {
+					"type": "listbox",
+					"left": 668,
+					"top": 108,
+					"width": 588,
+					"height": 110,
+					"listboxType": "collection",
+					"dataSource": "Form.feeds",
+					"currentItemSource": "Form.feedItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_feeds_c0",
+							"dataSource": "This.name",
+							"width": 300,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_feeds_h0",
+								"text": "Source"
+							}
+						},
+						{
+							"name": "lb_feeds_c1",
+							"dataSource": "This.count",
+							"width": 90,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_feeds_h1",
+								"text": "Records"
+							}
+						},
+						{
+							"name": "lb_feeds_c2",
+							"dataSource": "This.at",
+							"width": 190,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_feeds_h2",
+								"text": "Retrieved"
+							}
+						}
+					]
+				},
+				"btn_feed_wx": {
+					"type": "button",
+					"left": 672,
+					"top": 228,
+					"width": 180,
+					"height": 28,
+					"text": "Refresh weather",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_feed_osm": {
+					"type": "button",
+					"left": 858,
+					"top": 228,
+					"width": 200,
+					"height": 28,
+					"text": "Refresh road routes",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_feed_rw": {
+					"type": "button",
+					"left": 1064,
+					"top": 228,
+					"width": 188,
+					"height": 28,
+					"text": "Refresh bulletins",
+					"events": [
+						"onClick"
+					]
+				},
+				"mu_app": {
+					"type": "text",
+					"left": 674,
+					"top": 272,
+					"width": 200,
+					"height": 18,
+					"text": "ReliefWeb API appname",
+					"fontSize": 12
+				},
+				"in_appname": {
+					"type": "input",
+					"left": 850,
+					"top": 272,
+					"width": 398,
+					"height": 20,
+					"dataSource": "Form.appname",
+					"dataSourceTypeHint": "text",
+					"placeholder": "optional: approved appname for API v2",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"ac_feed": {
+					"type": "input",
+					"left": 674,
+					"top": 306,
+					"width": 574,
+					"height": 80,
+					"dataSource": "Form.feedMessage",
+					"fontSize": 12,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"mu_attr": {
+					"type": "input",
+					"left": 674,
+					"top": 394,
+					"width": 574,
+					"height": 100,
+					"dataSource": "\"Weather: Open-Meteo.com (CC BY 4.0). Routes and places: © OpenStreetMap contributors (ODbL), via the OSRM demo server and Nominatim. Bulletins: ReliefWeb (OCHA). Without a network the application keeps working on stored records.\"",
+					"fontSize": 11,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"tx_hdocs": {
+					"type": "text",
+					"left": 216,
+					"top": 522,
+					"width": 600,
+					"height": 20,
+					"text": "Issued documents — reprinted from the stored snapshot",
+					"fontSize": 14,
+					"fontWeight": "bold"
+				},
+				"lb_docs": {
+					"type": "listbox",
+					"left": 216,
+					"top": 548,
+					"width": 1048,
+					"height": 196,
+					"listboxType": "collection",
+					"dataSource": "Form.documents",
+					"currentItemSource": "Form.documentItem",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_docs_c0",
+							"dataSource": "This.number",
+							"width": 140,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_docs_h0",
+								"text": "Number"
+							}
+						},
+						{
+							"name": "lb_docs_c1",
+							"dataSource": "This.type",
+							"width": 260,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_docs_h1",
+								"text": "Type"
+							}
+						},
+						{
+							"name": "lb_docs_c2",
+							"dataSource": "This.version",
+							"width": 90,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_docs_h2",
+								"text": "Version"
+							}
+						},
+						{
+							"name": "lb_docs_c3",
+							"dataSource": "This.date",
+							"width": 200,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_docs_h3",
+								"text": "Issued"
+							}
+						},
+						{
+							"name": "lb_docs_c4",
+							"dataSource": "This.by",
+							"width": 300,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_docs_h4",
+								"text": "By"
+							}
+						}
+					]
+				},
+				"btn_reprint": {
+					"type": "button",
+					"left": 216,
+					"top": 754,
+					"width": 160,
+					"height": 28,
+					"text": "Preview again",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_repdf": {
+					"type": "button",
+					"left": 384,
+					"top": 754,
+					"width": 160,
+					"height": 28,
+					"text": "Save as PDF…",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	],
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick",
+		"onDoubleClick",
+		"onSelectionChange",
+		"onDataChange",
+		"onCloseBox",
+		"onTimer"
+	],
+	"method": "method.4dm"
+}

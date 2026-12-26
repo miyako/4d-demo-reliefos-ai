@@ -1,0 +1,56 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 555,
+	"height": 28,
+	"windowTitle": "ReliefOS",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"c1": {
+					"type": "input",
+					"left": 0,
+					"top": 9,
+					"width": 555,
+					"height": 16,
+					"dataSource": "Form.c1",
+					"fontSize": 11,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"stroke": "#10333A",
+					"fontWeight": "bold"
+				},
+				"rule": {
+					"type": "line",
+					"left": 0,
+					"top": 26,
+					"width": 555,
+					"height": 0,
+					"stroke": "#D9601A",
+					"strokeWidth": 1
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 28,
+	"markerBreak": 28,
+	"markerFooter": 28,
+	"events": [
+		"onPrintingDetail"
+	],
+	"method": "method.4dm"
+}

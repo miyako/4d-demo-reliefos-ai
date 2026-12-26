@@ -1,0 +1,165 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 760,
+	"height": 304,
+	"windowTitle": "Confirm delivery",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 20,
+	"bottomMargin": 16,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"tx_h": {
+					"type": "input",
+					"left": 20,
+					"top": 14,
+					"width": 600,
+					"height": 24,
+					"dataSource": "Form.title",
+					"fontSize": 17,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"fontWeight": "bold"
+				},
+				"mu_h": {
+					"type": "text",
+					"left": 20,
+					"top": 42,
+					"width": 700,
+					"height": 18,
+					"text": "Correct the received quantity and give a reason for any shortage, then press Save.",
+					"fontSize": 12
+				},
+				"lb_receive": {
+					"type": "listbox",
+					"left": 20,
+					"top": 66,
+					"width": 720,
+					"height": 180,
+					"listboxType": "collection",
+					"dataSource": "Form.lines",
+					"currentItemSource": "Form.line",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"showHeaders": true,
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "lb_receive_c0",
+							"dataSource": "This.centre",
+							"width": 180,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_receive_h0",
+								"text": "Site"
+							}
+						},
+						{
+							"name": "lb_receive_c1",
+							"dataSource": "This.kit",
+							"width": 150,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_receive_h1",
+								"text": "Package"
+							}
+						},
+						{
+							"name": "lb_receive_c2",
+							"dataSource": "This.planned",
+							"width": 60,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_receive_h2",
+								"text": "Loaded"
+							}
+						},
+						{
+							"name": "lb_receive_c3",
+							"dataSource": "This.got",
+							"width": 70,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": true,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_receive_h3",
+								"text": "Received"
+							}
+						},
+						{
+							"name": "lb_receive_c4",
+							"dataSource": "This.reason",
+							"width": 240,
+							"minWidth": 20,
+							"truncateMode": "withEllipsis",
+							"enterable": true,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_receive_h4",
+								"text": "Reason for shortage"
+							}
+						}
+					]
+				},
+				"btn_ok": {
+					"type": "button",
+					"left": 650,
+					"top": 260,
+					"width": 90,
+					"height": 28,
+					"text": "Save",
+					"events": [
+						"onClick"
+					],
+					"action": "accept"
+				},
+				"btn_no": {
+					"type": "button",
+					"left": 552,
+					"top": 260,
+					"width": 90,
+					"height": 28,
+					"text": "Cancel",
+					"events": [
+						"onClick"
+					],
+					"action": "cancel"
+				}
+			}
+		}
+	],
+	"events": [
+		"onLoad",
+		"onTimer"
+	],
+	"method": "method.4dm"
+}

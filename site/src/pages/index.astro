@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import results from '../../../Evidence/test-results.json';
+import reopen from '../../../Evidence/reopen-results.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repo = 'https://github.com/miyako/4d-demo-reliefos-ai';
+const shot = (n) => `${base}/shots/${n}.png`;
+const desks = [
+  ['operations', 'Live operations board', 'Headline figures, the supply pipeline, a relief map drawn from records, a ranked exception centre and ReliefWeb bulletins. Markers and figures open the records behind them.'],
+  ['warehouses', 'Warehouse inventory', 'Every batch is a traceable lot with expiry and hold status. Stock on hand is the sum of a movement ledger, never a typed number.'],
+  ['allocation', 'Allocation simulator', 'Compare balanced, life-saving and fair-share policies under shortage. Simulation writes nothing; commitment refuses a stale picture and keeps the reasoning.'],
+  ['shipments', 'Shipment consolidation and tracking', 'Reserved kits become truck loads within weight and volume. Dispatch posts all stock movements or none; short deliveries need a reason.'],
+  ['distribution', 'Distribution accountability', 'Site reconciliation and a vulnerability-ordered queue. A household cannot receive the same package twice in 30 days.'],
+  ['donors', 'Donor impact', 'Each gift traced through purchases and lots to households, people and kits, with mixed kits credited by value share.'],
+];
+const docs = [
+  ['waybill', 'Shipment waybill'], ['accountability', 'Distribution accountability report'], ['donor-impact', 'Donor impact report'],
+  ['allocation-decision', 'Allocation decision record'], ['lot-trace', 'Lot trace'],
+];
+const gallery = [['search','Search and CSV export'],['settings','Themes and preferences'],['operations-dark','Dark appearance'],['allocation-committed','A committed allocation'],['delivery','Confirmed delivery'],['tour','Guided tour']];
+---
+<Base title="ReliefOS — humanitarian logistics in native 4D" description="A native 4D desktop application for relief allocation under shortage, lot traceability and distribution accountability.">
+  <nav class="bar"><div class="wrap">
+    <a class="brand" href={`${base}/`}><img src={`${base}/mark.svg`} alt="" />ReliefOS</a>
+    <a href="#desks">The desks</a><a href="#documents">Documents</a><a href="#proof">Evidence</a>
+    <a href={`${base}/brochure/`}>Brochure</a><a href={repo}>Source</a>
+  </div></nav>
+
+  <header class="hero"><div class="wrap">
+    <p class="kicker">A native 4D desktop application · demonstration</p>
+    <h1>Not enough kits.<br />Who gets them, and why?</h1>
+    <p class="lead">ReliefOS follows aid from a donor's gift to a household's hands: stock and lots, allocation under shortage, truck loads, distribution and proof. The scenario, a cyclone response in central Mozambique, is fictional; the place names are real.</p>
+    <p><a class="btn" href={repo}>Get the project</a><a class="btn ghost" href={`${base}/brochure.pdf`}>Brochure (PDF)</a></p>
+    <figure><img class="art" src={`${base}/img/hero.jpg`} alt="Illustration of a relief convoy crossing flooded land to a warehouse" width="2000" height="1116" /><figcaption>AI-generated illustration. Everything below labelled as a screen is a capture of the running application.</figcaption></figure>
+  </div></header>
+
+  <section><div class="wrap">
+    <img class="shot" src={shot('operations')} alt="ReliefOS operations board" width="1280" height="800" />
+  </div></section>
+
+  <section id="desks"><div class="wrap">
+    <h2>Six desks that follow the goods</h2>
+    {desks.map(([img, title, text], i) => (
+      <div class={`row ${i % 2 ? 'flip' : ''}`}>
+        <div><h3>{title}</h3><p>{text}</p></div>
+        <img class="shot" src={shot(img)} alt={`Screen: ${title}`} width="1280" height="800" loading="lazy" />
+      </div>
+    ))}
+  </div></section>
+
+  <section class="dark" id="documents"><div class="wrap">
+    <h2>Paper that holds up</h2>
+    <p class="lead">Five numbered, versioned documents, printed by 4D's native printing from stored snapshots, so a reprint shows what was issued. These samples came out of the application.</p>
+    <div class="grid">
+      {docs.map(([f, t]) => <a class="card" href={`${base}/docs/${f}.pdf`}><strong>{t}</strong><br /><span>PDF sample →</span></a>)}
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Also on board</h2>
+    <div class="grid">
+      {gallery.map(([img, t]) => <figure><img class="shot" src={shot(img)} alt={t} width="1280" height="800" loading="lazy" /><figcaption>{t}</figcaption></figure>)}
+    </div>
+  </div></section>
+
+  <section id="proof"><div class="wrap">
+    <h2>Evidence, and what it does not cover</h2>
+    <div class="stats">
+      <div class="stat"><b>{results.passed}/{results.total}</b><span>automated acceptance tests</span></div>
+      <div class="stat"><b>{reopen.passed}/{reopen.total}</b><span>reopen persistence checks</span></div>
+      <div class="stat"><b>0</b><span>compiler errors and warnings</span></div>
+      <div class="stat"><b>31</b><span>tables, 38 relations</span></div>
+    </div>
+    <p>No mouse or keyboard interaction tests were performed: screenshots were captured from the running forms, driven through controller methods. The application has been exercised on macOS, by one user, with 4D 21 LTS. <a href={`${repo}/blob/main/docs/TESTING.md`}>Testing report</a> · <a href={`${repo}/blob/main/docs/LIMITATIONS.md`}>Limitations</a></p>
+    <div class="row">
+      <div><h3>Public information, with provenance</h3>
+        <table>
+          <tr><th>OpenStreetMap</th><td>Road routes (OSRM) and geocoding (Nominatim), © OpenStreetMap contributors</td></tr>
+          <tr><th>Open-Meteo</th><td>7-day forecasts and route-risk warnings</td></tr>
+          <tr><th>ReliefWeb</th><td>Public RSS bulletins; the JSON API needs an approved appname</td></tr>
+        </table>
+      </div>
+      <figure><img class="art" src={`${base}/img/warehouse.jpg`} alt="Illustration of volunteers packing relief kits in a warehouse" loading="lazy" /><figcaption>AI-generated illustration.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap">ReliefOS is a demonstration built with AI assistance. Harbour Relief Alliance, its donors, households and events are fictional. <a href={repo}>Source and documentation</a>.</div></footer>
+</Base>

@@ -1,0 +1,394 @@
+{
+	"results": [
+		{
+			"name": "seed: transaction succeeds",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "data: substantial dataset",
+			"passed": true,
+			"detail": "{\"requests\":43,\"lots\":52,\"movements\":171,\"allocations\":125,\"shipments\":12,\"households\":504,\"records\":438,\"events\":203}"
+		},
+		{
+			"name": "data: no negative stock",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "data: no lot reserved beyond stock",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "data: centres never hand out more than they received",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "relations: every shipped kit is traced to lots",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "capacity: no truck over weight or volume",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "data: seeding is idempotent",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "calc: on hand is the sum of the ledger",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "calc: shelter kit weight",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "calc: distance Beira–Quelimane about 310 km",
+			"passed": true,
+			"detail": "307.0011904624"
+		},
+		{
+			"name": "calc: dates parse from ISO and RSS forms",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "calc: priority score within 0–100 and repeatable",
+			"passed": true,
+			"detail": "{\"score\":67.4,\"urgency\":4,\"vulnerable\":88,\"waited\":3,\"daysLeft\":6}"
+		},
+		{
+			"name": "validation: perishable goods need an expiry date",
+			"passed": true,
+			"detail": "Maize flour, 5 kg is perishable: an expiry date is required."
+		},
+		{
+			"name": "rollback: refused receipt leaves no donation or lot",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "validation: expired goods refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "validation: urgency out of range refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "finance: order beyond the donation refused",
+			"passed": true,
+			"detail": "The order costs US$ 34,000,000 but DN-0001 has US$ 176,560 uncommitted."
+		},
+		{
+			"name": "finance: uncommitted = gift minus ordered lines",
+			"passed": true,
+			"detail": "176560"
+		},
+		{
+			"name": "duplicate: an order is received once",
+			"passed": true,
+			"detail": "PO-0016 is Received and cannot be received."
+		},
+		{
+			"name": "allocation: simulation writes nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "allocation: there is a real shortage",
+			"passed": true,
+			"detail": "80/169"
+		},
+		{
+			"name": "allocation: cut-off centres get nothing",
+			"passed": true,
+			"detail": "2"
+		},
+		{
+			"name": "allocation: fair share reaches at least as many requests",
+			"passed": true,
+			"detail": "3 vs 3"
+		},
+		{
+			"name": "allocation: commit reserves the simulated kits",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "duplicate: same simulation cannot be committed twice",
+			"passed": true,
+			"detail": "Stock or demand changed since this simulation. Run it again before committing."
+		},
+		{
+			"name": "allocation: never over-allocates",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "shipment: reservations consolidated into loads",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "duplicate: nothing left to consolidate",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "capacity: new load fits its truck",
+			"passed": true,
+			"detail": "{\"kg\":976,\"m3\":5.6,\"kgPct\":10,\"m3Pct\":15}"
+		},
+		{
+			"name": "state: cannot deliver a planned shipment",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "state: planned → loading",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "traceability: a loaded lot cannot be held silently",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "rollback: blocked lot stops dispatch",
+			"passed": true,
+			"detail": "Lot LOT-0054 is Blocked and may not be dispatched."
+		},
+		{
+			"name": "rollback: no partial stock movement",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "state: loading → in transit",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "stock: dispatch leaves the ledger short by the loaded units",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "accountability: a shortage without a reason is refused",
+			"passed": true,
+			"detail": "Every shortage needs a reason."
+		},
+		{
+			"name": "accountability: more than loaded is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "fulfilment: partial delivery recorded",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "fulfilment: shortfall returns to demand",
+			"passed": true,
+			"detail": "PartiallyAllocated 1"
+		},
+		{
+			"name": "distribution: queue is ordered by vulnerability",
+			"passed": true,
+			"detail": "21"
+		},
+		{
+			"name": "distribution: household served from delivered stock",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "duplicate: a household is not served twice in 30 days",
+			"passed": true,
+			"detail": "HH-00010 already received this package in the last 30 days."
+		},
+		{
+			"name": "rollback: one ineligible household cancels the whole distribution",
+			"passed": true,
+			"detail": "HH-00010 already received this package in the last 30 days."
+		},
+		{
+			"name": "accountability: received = handed out + lost + in stock",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "expiry: an expired lot is not usable",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "expiry: write-off empties the lot",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "expiry: cannot write off twice or reinstate",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "traceability: holding a lot releases its reservations",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "state: submitted → approved once",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "state: a fulfilled request cannot be cancelled",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "traceability: a lot knows its source and destinations",
+			"passed": true,
+			"detail": "Meridian Government Aid · DN-0002 via PO-0002"
+		},
+		{
+			"name": "impact: donor reaches households",
+			"passed": true,
+			"detail": "{\"h\":157,\"k\":192}"
+		},
+		{
+			"name": "impact: stock value balances",
+			"passed": true,
+			"detail": "-0.000000000005456968210638"
+		},
+		{
+			"name": "impact: donor shares add up to kits handed out",
+			"passed": true,
+			"detail": "439 vs 439"
+		},
+		{
+			"name": "search: finds requests by centre",
+			"passed": true,
+			"detail": "2"
+		},
+		{
+			"name": "search: filters combine",
+			"passed": true,
+			"detail": "3/3"
+		},
+		{
+			"name": "search: date range excludes",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "search: CSV quotes and neutralises formulas",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "api: ReliefWeb RSS fixture parsed",
+			"passed": true,
+			"detail": "20"
+		},
+		{
+			"name": "api: malformed feed yields nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "api: Open-Meteo fixture parsed",
+			"passed": true,
+			"detail": "3"
+		},
+		{
+			"name": "api: forecast for the wrong number of places rejected",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "api: OSRM fixture parsed",
+			"passed": true,
+			"detail": "{\"km\":201,\"hours\":2.5,\"geometry\":\"34.8391 -19.8436,34.8398 -19.836,34.8826 -19.7766,34.8762 -19.7528,34.8628 -19.7412,34.8335 -19.7357,34.808 -19.7221,34.7783 -19.6921,34.7798 -19.6665,34.751 -19.6364,34.7336 -19.5804,34.6528 -19.5546,34.6185 -19.5155,34.5708 -19.48,34.5478 -19.453,34.443 -19.4111,34.3689 -19.3518,34.2342 -19.2923,34.2037 -19.2656,34.1709 -19.2528,34.1437 -19.2521,34.0759 -19.2301,34.0304 -19.2434,33.9647 -19.2247,33.9055 -19.1938,33.8927 -19.1954,33.87 -19.1868,33.838 -19.1506,33.8223 -19.1053,33.7973 -19.0975,33.7641 -19.1013,33.7543 -19.0828,33.7322 -19.0721,33.722 -19.0739,33.6942 -19.1041,33.6758 -19.1101,33.6637 -19.1077,33.6328 -19.0709,33.6172 -19.0679,33.5905 -19.0839,33.5817 -19.096,33.5373 -19.1108,33.5222 -19.1256,33.5104 -19.1227,33.4958 -19.1295,33.484 -19.1283,33.4795 -19.1189,33.4833 -19.1164\"}"
+		},
+		{
+			"name": "api: OSRM error rejected",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "api: Nominatim fixture parsed",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "document: waybill issued with a number",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "document: waybill total equals the loaded kits",
+			"passed": true,
+			"detail": "98 vs 98"
+		},
+		{
+			"name": "duplicate: unchanged content is not re-issued",
+			"passed": true,
+			"detail": "WB-0001"
+		},
+		{
+			"name": "document: accountability total equals kits handed out",
+			"passed": true,
+			"detail": "85"
+		},
+		{
+			"name": "document: impact, decision and trace issue",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "document: every snapshot field printed as text stays text after parsing",
+			"passed": true,
+			"detail": "2"
+		},
+		{
+			"name": "search: a saved date range survives JSON storage",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "document: long reports paginate",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"failed": 0,
+	"startedAt": "2026-12-26T09:31:11.556Z",
+	"dataset": {
+		"requests": 43,
+		"lots": 52,
+		"movements": 171,
+		"allocations": 125,
+		"shipments": 12,
+		"households": 504,
+		"records": 438,
+		"events": 203
+	},
+	"total": 75,
+	"passed": 75,
+	"version": "2103"
+}

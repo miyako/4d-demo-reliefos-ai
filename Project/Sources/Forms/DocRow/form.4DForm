@@ -1,0 +1,126 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 555,
+	"height": 17,
+	"windowTitle": "ReliefOS",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"shade": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 555,
+					"height": 16,
+					"borderRadius": 0,
+					"fill": "#E5ECEA",
+					"stroke": "transparent"
+				},
+				"rule": {
+					"type": "line",
+					"left": 0,
+					"top": 0,
+					"width": 555,
+					"height": 0,
+					"stroke": "#14272B",
+					"strokeWidth": 1
+				},
+				"c1": {
+					"type": "input",
+					"left": 3,
+					"top": 2,
+					"width": 273,
+					"height": 13,
+					"dataSource": "Form.c1",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"stroke": "#14272B"
+				},
+				"c2": {
+					"type": "input",
+					"left": 279,
+					"top": 2,
+					"width": 72,
+					"height": 13,
+					"dataSource": "Form.c2",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"stroke": "#14272B"
+				},
+				"c3": {
+					"type": "input",
+					"left": 353,
+					"top": 2,
+					"width": 52,
+					"height": 13,
+					"dataSource": "Form.c3",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"stroke": "#14272B"
+				},
+				"c4": {
+					"type": "input",
+					"left": 407,
+					"top": 2,
+					"width": 66,
+					"height": 13,
+					"dataSource": "Form.c4",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"stroke": "#14272B"
+				},
+				"c5": {
+					"type": "input",
+					"left": 475,
+					"top": 2,
+					"width": 77,
+					"height": 13,
+					"dataSource": "Form.c5",
+					"fontSize": 9,
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"scrollbarHorizontal": "hidden",
+					"textAlign": "right",
+					"stroke": "#14272B"
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 17,
+	"markerBreak": 17,
+	"markerFooter": 17,
+	"events": [
+		"onPrintingDetail"
+	],
+	"method": "method.4dm"
+}

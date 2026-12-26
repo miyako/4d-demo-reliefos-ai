@@ -1,0 +1,8 @@
+.DS_Store
+Data/
+userPreferences.*/
+Project/DerivedData/
+site/node_modules/
+site/dist/
+site/.astro/
+Libraries/

@@ -1,0 +1,27 @@
+{
+	"waybill": {
+		"success": true,
+		"pages": 2,
+		"number": "WB-0001"
+	},
+	"accountability": {
+		"success": true,
+		"pages": 3,
+		"number": "AR-0001"
+	},
+	"donor-impact": {
+		"success": true,
+		"pages": 1,
+		"number": "IR-0001"
+	},
+	"allocation-decision": {
+		"success": true,
+		"pages": 1,
+		"number": "AD-0001"
+	},
+	"lot-trace": {
+		"success": true,
+		"pages": 1,
+		"number": "LT-0001"
+	}
+}

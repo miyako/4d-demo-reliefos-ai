@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shot = (n) => `${base}/shots/${n}.png`;
+---
+<Base title="ReliefOS brochure" description="Four-page product brochure for ReliefOS.">
+  <article class="page">
+    <header><img src={`${base}/mark.svg`} alt="" /> ReliefOS</header>
+    <h1>Every kit accounted for.</h1>
+    <p class="lead">Desktop software for relief organisations that must decide under shortage and prove what happened afterwards.</p>
+    <img class="art" src={`${base}/img/hero.jpg`} alt="Relief convoy illustration" />
+    <p class="small">AI-generated illustration. Built natively in 4D. A demonstration application with fictional data.</p>
+  </article>
+  <article class="page">
+    <h2>See the whole operation</h2>
+    <p>One board shows what is donated, stocked, reserved, moving, waiting and handed out, with the exceptions that need a decision: cut roads, expiring lots, overdue requests, short deliveries.</p>
+    <img class="shot" src={shot('operations')} alt="Operations board" />
+    <h2>Decide fairly, and keep the reason</h2>
+    <p>Score requests by urgency, vulnerability, waiting time and deadline. Compare policies before committing. Only whole kits, oldest safe lots first.</p>
+    <img class="shot" src={shot('allocation')} alt="Allocation simulator" />
+  </article>
+  <article class="page">
+    <h2>From lot to truck</h2>
+    <p>Traceable lots with expiry, quarantine and write-off; consolidation by weight and volume; dispatch and delivery with shortage reasons.</p>
+    <img class="shot" src={shot('warehouses')} alt="Warehouse inventory" />
+    <img class="shot" src={shot('shipments')} alt="Shipments" />
+  </article>
+  <article class="page">
+    <h2>Accountability to the last household</h2>
+    <img class="shot" src={shot('distribution')} alt="Distribution desk" />
+    <h2>Impact donors can follow</h2>
+    <img class="shot" src={shot('donors')} alt="Donor impact" />
+    <p class="small">Public data: © OpenStreetMap contributors (OSRM, Nominatim), Open-Meteo (CC BY 4.0), ReliefWeb.<br />Requires 4D 21 LTS. Verified on macOS, single user. github.com/miyako/4d-demo-reliefos-ai</p>
+  </article>
+</Base>
+<style is:global>
+  @page { size: A4; margin: 0; }
+  .page { width:210mm; height:297mm; margin:16px auto; padding:16mm; background:#fff; overflow:hidden; font-size:11pt; break-after:page; }
+  .page header { display:flex; gap:10px; align-items:center; font-weight:700; font-size:14pt; margin-bottom:22mm; }
+  .page header img { width:34px; }
+  .page h1 { font-size:38pt; }
+  .page h2 { font-size:19pt; margin-top:2mm; }
+  .page .shot, .page .art { display:block; width:100%; margin:4mm auto; box-shadow:none; }
+  .page .shot { width:89%; }
+  .page .small { font-size:8.5pt; color:#56696e; }
+  @media print { body { background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .page { margin:0; } }
+</style>
