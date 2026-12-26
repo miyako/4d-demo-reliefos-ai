@@ -78,14 +78,14 @@ No screens to add donors, suppliers, items, trucks, households or cash gifts; si
 <!-- effort -->
 ## Work time and tokens
 
-**Work time:** 29 minutes of wall-clock time, from 2026-12-26 18:09 to 18:38 JST. It includes waiting for 4D, builds and deployment.
+**Work time:** 30 minutes of wall-clock time, from 2026-12-26 18:09 to 18:39 JST. It includes waiting for 4D, builds and deployment.
 
 **Tokens** (model `claude-sonnet-5-6`):
 
 | Session | Model calls | Input (uncached) | Cache write | Cache read | Output | Total |
 |---|---|---|---|---|---|---|
-| Build session | 53 | 1,839 | 394,958 | 11,730,519 | 195,235 | 12,322,551 |
+| Build session | 58 | 1,849 | 400,780 | 12,362,407 | 196,775 | 12,961,811 |
 | Launching session | 8 | 20 | 37,808 | 640,280 | 4,304 | 682,412 |
-| **All** | 61 | 1,859 | 432,766 | 12,370,799 | 199,539 | 13,004,963 |
+| **All** | 66 | 1,869 | 438,588 | 13,002,687 | 201,079 | 13,644,223 |
 
-*How measured:* the `usage` fields in Claude Code's local session transcripts, one count per response ID, including the context-compaction call, taken at 18:38 JST. *Left out:* responses after that moment (the final commit and report), any internal calls the transcripts do not record, and the two OpenRouter image generations (2,248 and 1,241 tokens, US$0.169).
+*How measured:* the `usage` fields in Claude Code's local session transcripts, one count per response ID, including the context-compaction call, taken at 18:39 JST. *Left out:* responses after that moment (the final commit and report), any internal calls the transcripts do not record, and the two OpenRouter image generations (2,248 and 1,241 tokens, US$0.169).
