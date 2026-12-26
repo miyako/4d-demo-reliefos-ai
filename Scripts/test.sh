@@ -15,5 +15,22 @@ for x in e[:40]: print("ERR" if x.get("isError") else "warn", x.get("code",{}).g
 print("compile:", "ok" if r["success"] else "FAILED", "-", sum(1 for x in e if x.get("isError")), "errors,", sum(1 for x in e if not x.get("isError")), "warnings")
 sys.exit(0 if r["success"] else 1)' "$ROOT/Evidence/compile.json"
 rm -rf "$ROOT/Data/test"; mkdir -p "$ROOT/Data/test"
-"$TOOL4D" --project "$P" --data "$ROOT/Data/test/test.4DD" --create-data --startup-method=TEST_Run --skip-onstartup
-"$TOOL4D" --project "$P" --data "$ROOT/Data/test/test.4DD" --startup-method=TEST_Reopen --skip-onstartup
+rm -f "$ROOT/Evidence/test-results.json" "$ROOT/Evidence/reopen-results.json" "$ROOT/Evidence/reopen-mark.json"
+# tool4d's exit status says nothing about test results (QUIT 4D sets none), so gate on the reports.
+run() { # method report [extra flags]
+	method="$1"; report="$2"; shift 2
+	"$TOOL4D" --project "$P" --data "$ROOT/Data/test/test.4DD" "$@" --startup-method="$method" --skip-onstartup &
+	pid=$!
+	( sleep 600; kill "$pid" 2>/dev/null ) >/dev/null 2>&1 &
+	guard=$!
+	wait "$pid" || true
+	kill "$guard" 2>/dev/null || true
+	python3 -c 'import json,sys
+try: r=json.load(open(sys.argv[1]))
+except Exception as e: sys.exit("FAILED: no report "+sys.argv[1])
+ok = r["total"]>0 and r["failed"]==0 and not r.get("errors")
+print(sys.argv[2], str(r["passed"])+"/"+str(r["total"]), "ok" if ok else "FAILED", r.get("errors") or "")
+sys.exit(0 if ok else 1)' "$report" "$method"
+}
+run TEST_Run "$ROOT/Evidence/test-results.json" --create-data
+run TEST_Reopen "$ROOT/Evidence/reopen-results.json"

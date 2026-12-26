@@ -35,6 +35,10 @@ Function fetchJSON($url : Text) : Object
 		return {success: False; message: "The response was not JSON."}
 	End try
 
+// Num() raises error 59 on a JSON null.
+Function _num($value : Variant) : Real
+	return ($value=Null) ? 0 : Num($value)
+
 Function _day($value : Variant) : Date
 	return (Value type($value)=Is date) ? $value : cs.Fmt.me.parseDate(String($value))
 
@@ -55,7 +59,7 @@ Function parseForecast($body : Variant; $centreIDs : Collection) : Collection
 		For ($d; 0; $daily.time.length-1)
 			var $day : Date:=This._day($daily.time[$d])
 			If ($day#!00-00-00!) && ($daily.precipitation_sum[$d]#Null)
-				$out.push({centreID: $centreIDs[$i]; day: $day; rainMm: Num($daily.precipitation_sum[$d]); windKmh: Num($daily.wind_speed_10m_max[$d]); tempMax: Num($daily.temperature_2m_max[$d])})
+				$out.push({centreID: $centreIDs[$i]; day: $day; rainMm: This._num($daily.precipitation_sum[$d]); windKmh: This._num($daily.wind_speed_10m_max[$d]); tempMax: This._num($daily.temperature_2m_max[$d])})
 			End if
 		End for
 	End for
@@ -83,7 +87,9 @@ Function refreshWeather() : Object
 
 // Replaces one cache atomically, so a failed refresh keeps the previous data.
 Function _replace($dataclass : 4D.DataClass; $rows : Collection; $url : Text) : Object
-	$dataclass.all().drop()
+	If ($dataclass.all().drop().length>0)
+		throw(1002; "The previous cache is locked; nothing was replaced.")
+	End if
 	var $when : Text:=cs.Fmt.me.stamp()
 	var $row : Object
 	For each ($row; $rows)
@@ -101,7 +107,7 @@ Function parseRoute($body : Object) : Object
 		return Null
 	End if
 	var $r : Object:=$body.routes[0]
-	If (Num($r.distance)<=0) || ($r.geometry=Null) || (Value type($r.geometry.coordinates)#Is collection)
+	If (This._num($r.distance)<=0) || ($r.duration=Null) || ($r.geometry=Null) || (Value type($r.geometry.coordinates)#Is collection)
 		return Null
 	End if
 	var $points : Collection:=[]
@@ -136,7 +142,9 @@ Function storeRoute($warehouseID : Integer; $centreID : Integer; $route : Object
 	return cs.Db.me.atomic(Formula($me._storeRoute($warehouseID; $centreID; $route; $url)))
 
 Function _storeRoute($warehouseID : Integer; $centreID : Integer; $route : Object; $url : Text) : Object
-	ds.RoadRoute.query("warehouseID = :1 and centreID = :2"; $warehouseID; $centreID).drop()
+	If (ds.RoadRoute.query("warehouseID = :1 and centreID = :2"; $warehouseID; $centreID).drop().length>0)
+		throw(1002; "The stored route is locked; it was not replaced.")
+	End if
 	cs.Db.me.make(ds.RoadRoute; {warehouseID: $warehouseID; centreID: $centreID; km: $route.km; hours: $route.hours; geometry: $route.geometry; source: Substring($url; 1; 250); retrievedAt: cs.Fmt.me.stamp()})
 	return {}
 
@@ -147,8 +155,17 @@ Function parsePlaces($body : Variant) : Collection
 	End if
 	var $p : Object
 	For each ($p; $body)
-		If (String($p.display_name)#"") && (Abs(Num($p.lat))<=90) && (Abs(Num($p.lon))<=180) && ($p.lat#Null)
-			$out.push({name: String($p.name || Split string($p.display_name; ",")[0]); display: String($p.display_name); lat: Num($p.lat); lon: Num($p.lon)})
+		If (String($p.display_name)#"") && ($p.lat#Null) && ($p.lon#Null) && (Abs(This._num($p.lat))<=90) && (Abs(This._num($p.lon))<=180)
+			// "town, [district,] province[, Zona …], country": drop the country and the regional grouping.
+			var $parts : Collection:=Split string($p.display_name; ","; sk trim spaces)
+			If ($parts.length>1)
+				$parts.pop()
+			End if
+			$parts:=$parts.filter(Formula(Position("Zona "; $1.value)#1))
+			var $n : Integer:=$parts.length
+			var $district : Text:=($n>2) ? $parts[$n-2] : (($n>0) ? $parts[0] : "")
+			var $province : Text:=($n>0) ? $parts[$n-1] : ""
+			$out.push({name: String($p.name || Split string($p.display_name; ",")[0]); display: String($p.display_name); lat: Num($p.lat); lon: Num($p.lon); district: $district; province: $province})
 		End if
 	End for each
 	return $out

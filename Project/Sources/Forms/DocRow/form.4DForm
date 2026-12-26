@@ -49,13 +49,14 @@
 					"fill": "transparent",
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
-					"stroke": "#14272B"
+					"stroke": "#14272B",
+					"multiline": "no"
 				},
 				"c2": {
 					"type": "input",
 					"left": 279,
 					"top": 2,
-					"width": 72,
+					"width": 66,
 					"height": 13,
 					"dataSource": "Form.c2",
 					"fontSize": 9,
@@ -64,13 +65,14 @@
 					"fill": "transparent",
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
-					"stroke": "#14272B"
+					"stroke": "#14272B",
+					"multiline": "no"
 				},
 				"c3": {
 					"type": "input",
-					"left": 353,
+					"left": 347,
 					"top": 2,
-					"width": 52,
+					"width": 62,
 					"height": 13,
 					"dataSource": "Form.c3",
 					"fontSize": 9,
@@ -79,13 +81,14 @@
 					"fill": "transparent",
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
-					"stroke": "#14272B"
+					"stroke": "#14272B",
+					"multiline": "no"
 				},
 				"c4": {
 					"type": "input",
-					"left": 407,
+					"left": 411,
 					"top": 2,
-					"width": 66,
+					"width": 62,
 					"height": 13,
 					"dataSource": "Form.c4",
 					"fontSize": 9,
@@ -94,7 +97,8 @@
 					"fill": "transparent",
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
-					"stroke": "#14272B"
+					"stroke": "#14272B",
+					"multiline": "no"
 				},
 				"c5": {
 					"type": "input",
@@ -110,7 +114,8 @@
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
 					"textAlign": "right",
-					"stroke": "#14272B"
+					"stroke": "#14272B",
+					"multiline": "no"
 				}
 			}
 		}
@@ -122,5 +127,6 @@
 	"events": [
 		"onPrintingDetail"
 	],
+	"colorScheme": "light",
 	"method": "method.4dm"
 }

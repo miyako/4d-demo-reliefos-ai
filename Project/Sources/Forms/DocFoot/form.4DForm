@@ -57,7 +57,8 @@
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
 					"stroke": "#596E72",
-					"textAlign": "right"
+					"textAlign": "right",
+					"multiline": "no"
 				}
 			}
 		}
@@ -69,5 +70,6 @@
 	"events": [
 		"onPrintingDetail"
 	],
+	"colorScheme": "light",
 	"method": "method.4dm"
 }

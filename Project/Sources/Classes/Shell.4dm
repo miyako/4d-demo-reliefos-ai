@@ -1,7 +1,7 @@
 // Controller of the application shell. Business rules live in the service classes;
 // this class gathers input, calls them and presents the outcome.
 
-property alert; alerts; allocMessage; appname; bulletin; bulletinSource; bulletins; cFacts; cTitle; capture; centreID; centreItem; centres; coveragePic; crumb; ddAccent; ddAppearance; ddDensity; ddDistKit; ddHistory; ddKind; ddLanding; ddLoadWh; ddLotStatus; ddOrder; ddPolicy; ddProvince; ddReqStatus; ddSaved; ddShStatus; ddSimWh; ddStatus; ddTheme; ddUrgency; ddVolunteer; ddWarehouse; distMessage; dnFacts; dnTile1; dnTile2; dnTile3; dnTile4; dnTitle; documentItem; documents; donorID; donorItem; donorPic; donors; expiryPic; feedMessage; feeds; fromDate; gifts; globalText; kitIDs; lastRunID; ledger; lotFacts; lotID; lotItem; lotTitle; lots; mapPic; operator; orderIDs; page; picked; pipePic; policyIDs; policyText; position; q; queue; queueTitle; recon; requestID; requestItem; requests; result; resultCount; results; shLines; shMessage; shPic; shRisk; shSub; shTitle; shipmentID; shipmentItem; shipments; shortages; showBulletins; showMap; sim; simItem; simRows; simSummary; stockLeft; stockMessage; tile1; tile2; tile3; tile4; tile5; title; toDate; tourStep; tourText; tourTitle; volunteerIDs; warehouses : Variant
+property alert; alerts; allocMessage; appname; bulletin; bulletinSource; bulletins; cFacts; cTitle; capture; centreID; centreItem; centres; coveragePic; crumb; ddAccent; ddAppearance; ddDensity; ddDistKit; ddHistory; ddKind; ddLanding; ddLoadWh; ddLotStatus; ddOrder; ddPolicy; ddProvince; ddReqStatus; ddSaved; ddShStatus; ddSimWh; ddStatus; ddTheme; ddUrgency; ddVolunteer; ddWarehouse; distMessage; dnFacts; dnTile1; dnTile2; dnTile3; dnTile4; dnTitle; documentItem; documents; donorID; donorItem; donorPic; donors; expiryPic; feedMessage; feeds; fromDate; gifts; globalText; kitIDs; lastRunID; ledger; lotFacts; lotID; lotItem; lotTitle; lots; mapPic; operator; orderIDs; page; picked; pipePic; policyIDs; policyText; position; q; queue; queueTitle; recon; requestID; requestItem; requests; result; resultCount; results; scheme; shLines; shMessage; shPic; shRisk; shSub; shTitle; shipmentID; shipmentItem; shipments; shortages; showBulletins; showMap; sim; simItem; simRows; simSummary; stockLeft; stockMessage; tile1; tile2; tile3; tile4; tile5; title; toDate; tourStep; tourText; tourTitle; volunteerIDs; warehouses : Variant
 
 Class constructor()
 	This.page:=1
@@ -47,6 +47,12 @@ Function onFormEvent($event : Object)
 			End if
 		: ($event.code=On Timer)
 			This.captureStep()
+		: ($event.code=On Activate)
+			// Re-apply runtime colours if the OS appearance changed while the window was in the background.
+			If (FORM Get color scheme#This.scheme)
+				This.refresh()
+				This.applyTheme()
+			End if
 		: ($event.code=On Close Box)
 			CANCEL
 		: ($event.code=On Clicked)
@@ -120,6 +126,7 @@ Function applyTheme()
 	var $p : Object:=This.prefs()
 	SET APPLICATION COLOR SCHEME(($p.appearance="System") ? "inherited" : Lowercase($p.appearance))
 	var $t : Object:=This.tokens()
+	This.scheme:=FORM Get color scheme
 	ARRAY TEXT($names; 0)
 	FORM GET OBJECTS($names)
 	var $i : Integer
@@ -151,7 +158,7 @@ Function applyTheme()
 				OBJECT SET RGB COLORS(*; $n; $t.accent; "transparent")
 			: ($prefix="cb_")
 				OBJECT SET RGB COLORS(*; $n; $t.ink; "transparent")
-			: ($prefix="lb_") && (Position("_c"; $n)=0) && (Position("_h"; $n)=0)
+			: ($prefix="lb_") && (Not(Match regex("_[ch]\\d+$"; $n; 1)))
 				OBJECT SET RGB COLORS(*; $n; $t.ink; $t.card; $t.alt)
 				LISTBOX SET ROWS HEIGHT(*; $n; ($p.density="Compact") ? 20 : 26; lk pixels)
 		End case
@@ -383,7 +390,7 @@ Function showSim()
 
 Function commit()
 	CONFIRM("Reserve "+String(This.sim.allocated)+" kits from "+This.sim.warehouse+" under "+This.sim.policy+"?"; "Commit"; "Cancel")
-	If (OK=1) || (This.capture#Null)
+	If (OK=1)
 		This.doCommit()
 	End if
 
@@ -398,6 +405,10 @@ Function doCommit()
 
 Function decisionPDF($preview : Boolean)
 	var $run : cs.AllocationRunEntity:=ds.AllocationRun.all().orderBy("ID desc").first()
+	If ($run=Null)
+		This.allocMessage:="No allocation has been committed yet."
+		return
+	End if
 	This.document("Decision"; $run.ID; $preview; "allocMessage")
 
 Function requestDialog()
@@ -450,6 +461,10 @@ Function orderGap()
 			$best:=$d
 		End if
 	End for each
+	If ($best=Null)
+		This.allocMessage:="No cash gift has money left to pay for an order."
+		return
+	End if
 	var $supplier : cs.SupplierEntity:=ds.Supplier.all().orderBy("leadDays").first()
 	CONFIRM("Order "+String($lines.length)+" missing items from "+$supplier.name+", paid from "+$best.ref+" ("+$best.donor.name+")?"; "Order"; "Cancel")
 	If (OK=1)
@@ -654,8 +669,14 @@ Function addCentre($data : Object) : Object
 	If ($data.name="") || (($data.lat=0) && ($data.lon=0))
 		return {success: False; message: "A centre needs a name and a position."}
 	End if
-	var $code : Text:="C"+String(ds.Centre.all().length+1; "00")
-	return cs.Db.me.atomic(Formula(cs.Db.me.make(ds.Centre; {code: $code; name: $data.name; district: $data.district; province: $data.province; lat: $data.lat; lon: $data.lon; population: $data.population; access: "Open"; accessNote: ""})))
+	var $code : Text:="C"+cs.Fmt.me.pad(ds.Centre.all().length+1; 2)
+	var $values : Object:={code: $code; name: $data.name; district: $data.district; province: $data.province; lat: $data.lat; lon: $data.lon; population: $data.population; access: "Open"; accessNote: ""}
+	var $me : cs.Shell:=This
+	return cs.Db.me.atomic(Formula($me._addCentre($values)))
+
+// Returns a plain object: atomic() adds its outcome to it.
+Function _addCentre($values : Object) : Object
+	return {centreID: cs.Db.me.make(ds.Centre; $values).ID}
 
 // ---------------------------------------------------------------- 6 donors
 Function loadDonors()
@@ -700,6 +721,9 @@ Function search($remember : Boolean)
 		$facets.push(String(This.results.query("kind = :1"; $kind).length)+" "+Lowercase($kind)+"(s)")
 	End for each
 	This.resultCount:=(This.results.length=0) ? "Nothing matches. Widen the filters." : (String(This.results.length)+" records: "+$facets.join(", ")+" — double-click to open")
+	If (This.results.query("kind = :1"; "Household").length=cs.SearchService.me.householdLimit)
+		This.resultCount+=" (households limited to the first "+String(cs.SearchService.me.householdLimit)+")"
+	End if
 	If ($remember)
 		cs.Prefs.me.remember("history"; This.q; 10)
 	End if
@@ -817,8 +841,8 @@ Function output($documentID : Integer; $number : Text; $preview : Boolean; $mess
 	End if
 
 Function resetDemo()
-	CONFIRM("Remove every business record, including your own, and reload the synthetic operation?"; "Keep my data"; "Reset")
-	If (OK=0)
+	CONFIRM("Remove every business record, including your own, and reload the synthetic operation?"; "Reset"; "Keep my data")
+	If (OK=1)
 		var $result : Object:=cs.Seeder.new(This.today()).reset()
 		This.sim:=Null
 		This.centreID:=0

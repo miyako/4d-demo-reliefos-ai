@@ -1,3 +1,4 @@
+//%attributes = {"invisible":true}
 #DECLARE($report : Object; $name : Text; $ok : Boolean; $detail : Text)
 $report.results.push({name: $name; passed: $ok; detail: $detail})
 If (Not($ok))

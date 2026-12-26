@@ -1,3 +1,4 @@
+//%attributes = {"invisible":true}
 // Per-row typography of the shared document row form.
 var $head : Boolean:=(Form.kind="th")
 var $total : Boolean:=(Form.kind="total")

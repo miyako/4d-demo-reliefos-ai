@@ -7,7 +7,7 @@ singleton Class constructor()
 	This.values:=Null
 
 Function defaults() : Object
-	return {appearance: "System"; theme: "Delta"; accent: "Theme"; density: "Comfortable"; landingPage: 1; operator: "Coordinator"; showMap: True; showBulletins: True; appname: ""; savedSearches: []; history: []; recent: []}
+	return {appearance: "System"; theme: "Delta"; accent: "Theme"; density: "Comfortable"; landingPage: 1; operator: "Coordinator"; showMap: True; showBulletins: True; appname: ""; savedSearches: []; history: []}
 
 Function use($file : 4D.File)
 	This.file:=$file

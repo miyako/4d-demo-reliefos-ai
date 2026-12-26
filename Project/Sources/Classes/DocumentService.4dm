@@ -189,15 +189,33 @@ Function paginate($doc : Object) : Collection
 	var $pages : Collection:=[[]]
 	var $used : Integer:=140
 	var $row : Object
-	For each ($row; $doc.rows)
+	var $head : Object:=Null
+	var $i : Integer
+	For ($i; 0; $doc.rows.length-1)
+		$row:=$doc.rows[$i]
 		var $need : Integer:=This.rowHeight($row)+((($row.kind="h") || ($row.kind="th")) ? 36 : 0)
+		// A heading followed by a figure must not be stranded at the foot of a page.
+		If ($row.kind="h") && ($i<($doc.rows.length-1))
+			$need:=This.rowHeight($row)+((($doc.rows[$i+1].kind="fig") ? 190 : 36))
+		End if
 		If (($used+$need)>This.pageBudget)
 			$pages.push([])
 			$used:=140
+			// Repeat the table header on a continuation page.
+			If ($row.kind="tr") && ($head#Null)
+				$pages[$pages.length-1].push($head)
+				$used+=This.rowHeight($head)
+			End if
 		End if
+		Case of
+			: ($row.kind="th")
+				$head:=$row
+			: ($row.kind="h")
+				$head:=Null
+		End case
 		$pages[$pages.length-1].push($row)
 		$used+=This.rowHeight($row)
-	End for each
+	End for
 	return $pages
 
 Function toPDF($documentID : Integer; $file : 4D.File) : Object
@@ -225,6 +243,8 @@ Function toPDF($documentID : Integer; $file : 4D.File) : Object
 Function preview($documentID : Integer)
 	var $doc : Object:=This.model($documentID)
 	If ($doc#Null)
+		SET PRINT OPTION(Paper option; "A4")
+		SET PRINT OPTION(Destination option; 1)  // undo the PDF destination of an earlier export
 		SET PRINT PREVIEW(True)
 		This._print($doc)
 		SET PRINT PREVIEW(False)

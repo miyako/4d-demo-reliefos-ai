@@ -16,4 +16,6 @@
 
 **Interface.** Fixed 1280×800 window. No animation and no Hero component. Long list-box cells truncate with an ellipsis.
 
+**Durability.** Journaling is switched off in the catalog; a real deployment needs a journal and backups.
+
 **Testing.** No mouse/keyboard GUI tests (see Testing).

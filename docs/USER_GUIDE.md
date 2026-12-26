@@ -6,6 +6,8 @@ Open `Project/ReliefOS.4DProject` in 4D 21 LTS and create a data file when asked
 
 Open **Settings → Refresh weather / road routes / bulletins** once to pull live information.
 
+Registering a site: **Distribution → Register a site…**; *Find on OpenStreetMap* fills the position.
+
 ## The eight desks (⌘1 – ⌘8)
 
 | Desk | What you do there |

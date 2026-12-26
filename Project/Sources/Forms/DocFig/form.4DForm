@@ -32,7 +32,9 @@
 					"fill": "transparent",
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
-					"events": []
+					"events": [],
+					"dragging": "none",
+					"dropping": "none"
 				}
 			}
 		}
@@ -44,5 +46,6 @@
 	"events": [
 		"onPrintingDetail"
 	],
+	"colorScheme": "light",
 	"method": "method.4dm"
 }

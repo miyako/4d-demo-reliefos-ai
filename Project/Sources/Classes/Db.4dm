@@ -53,7 +53,7 @@ Function nextRef($prefix : Text) : Text
 	End if
 	$counter.value:=$counter.value+1
 	This.save($counter)
-	return $prefix+"-"+String($counter.value; "0000")
+	return $prefix+"-"+cs.Fmt.me.pad($counter.value; 4)
 
 Function log($day : Date; $entity : Text; $ref : Text; $kind : Text; $actor : Text; $detail : Text)
 	This.make(ds.AuditEvent; {atStamp: Timestamp; onDay: $day; entity: $entity; entityRef: $ref; kind: $kind; actor: $actor; detail: $detail})

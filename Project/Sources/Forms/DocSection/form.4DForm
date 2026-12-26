@@ -31,7 +31,8 @@
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
 					"stroke": "#10333A",
-					"fontWeight": "bold"
+					"fontWeight": "bold",
+					"multiline": "no"
 				},
 				"rule": {
 					"type": "line",
@@ -52,5 +53,6 @@
 	"events": [
 		"onPrintingDetail"
 	],
+	"colorScheme": "light",
 	"method": "method.4dm"
 }

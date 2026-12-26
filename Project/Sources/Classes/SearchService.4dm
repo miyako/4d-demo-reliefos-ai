@@ -1,5 +1,8 @@
 // Global search over persisted records. All values are passed as query placeholders.
+property householdLimit : Integer
+
 singleton Class constructor()
+	This.householdLimit:=200
 
 Function kinds() : Collection
 	return ["Everything"; "Requests"; "Shipments"; "Lots"; "Households"; "Centres"; "Donations"]
@@ -58,7 +61,7 @@ Function run($c : Object) : Collection
 		If ($province#"")
 			$found:=$found.query("centre.province = :1"; $province)
 		End if
-		For each ($e; $found.slice(0; 200))
+		For each ($e; $found.orderBy("code").slice(0; This.householdLimit))
 			$out.push({kind: "Household"; title: $e.code+" · "+$e.centre.name; detail: String($e.members)+" people · "+$e.flags; status: $e.active ? "Registered" : "Inactive"; day: $e.registeredOn; page: 5; id: $e.centreID})
 		End for each
 	End if

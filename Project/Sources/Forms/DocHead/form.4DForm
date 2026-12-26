@@ -50,7 +50,8 @@
 					"fill": "transparent",
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
-					"stroke": "#596E72"
+					"stroke": "#596E72",
+					"multiline": "no"
 				},
 				"meta": {
 					"type": "input",
@@ -66,7 +67,8 @@
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
 					"stroke": "#596E72",
-					"textAlign": "right"
+					"textAlign": "right",
+					"multiline": "no"
 				},
 				"title": {
 					"type": "input",
@@ -82,7 +84,8 @@
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
 					"fontWeight": "bold",
-					"stroke": "#14272B"
+					"stroke": "#14272B",
+					"multiline": "no"
 				},
 				"number": {
 					"type": "input",
@@ -99,7 +102,8 @@
 					"scrollbarHorizontal": "hidden",
 					"stroke": "#D9601A",
 					"fontWeight": "bold",
-					"textAlign": "right"
+					"textAlign": "right",
+					"multiline": "no"
 				},
 				"sub": {
 					"type": "input",
@@ -114,7 +118,8 @@
 					"fill": "transparent",
 					"scrollbarVertical": "hidden",
 					"scrollbarHorizontal": "hidden",
-					"stroke": "#14272B"
+					"stroke": "#14272B",
+					"multiline": "no"
 				},
 				"left": {
 					"type": "input",
@@ -161,5 +166,6 @@
 	"events": [
 		"onPrintingDetail"
 	],
+	"colorScheme": "light",
 	"method": "method.4dm"
 }

@@ -145,6 +145,10 @@ Function map($width : Integer; $height : Integer; $selectedCentre : Integer; $da
 // ---------------------------------------------------------------- allocation coverage
 Function coverage($rows : Collection; $width : Integer; $t : Object) : Picture
 	var $rowH : Integer:=15
+	var $hidden : Integer:=($rows.length>21) ? ($rows.length-21) : 0
+	If ($hidden>0)
+		$rows:=$rows.slice(0; 21)
+	End if
 	var $height : Integer:=($rows.length*$rowH)+24
 	$height:=($height<220) ? 220 : $height
 	var $s : Text:=This.rect(0; 0; $width; $height; $t.card; "")

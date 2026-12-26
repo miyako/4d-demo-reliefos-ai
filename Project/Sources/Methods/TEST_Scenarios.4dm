@@ -1,3 +1,4 @@
+//%attributes = {"invisible":true}
 #DECLARE($r : Object)
 var $today : Date:=!2026-12-26!
 var $seeded : Object:=cs.Seeder.new($today).run()
@@ -110,7 +111,7 @@ TEST_Check($r; "state: planned → loading"; $log.advance($s.ID; "Loading"; Null
 var $loaded : cs.LotEntity:=$s.lines.allocations.lot.orderBy("ID desc").first()
 TEST_Check($r; "traceability: a loaded lot cannot be held silently"; Not($stock.setStatus($loaded.ID; "Blocked"; "recall"; $today; "test").success); "")
 $loaded.status:="Blocked"
-$loaded.save()
+cs.Db.me.save($loaded)
 var $moves : Integer:=ds.StockMovement.all().length
 var $refused : Object:=$log.advance($s.ID; "InTransit"; Null; $today; "test")
 $s.reload()
@@ -118,7 +119,7 @@ TEST_Check($r; "rollback: blocked lot stops dispatch"; Not($refused.success) && 
 TEST_Check($r; "rollback: no partial stock movement"; ds.StockMovement.all().length=$moves; String(ds.StockMovement.all().length-$moves))
 $loaded.reload()
 $loaded.status:="Available"
-$loaded.save()
+cs.Db.me.save($loaded)
 var $units0 : Integer:=ds.StockMovement.all().sum("qty")
 TEST_Check($r; "state: loading → in transit"; $log.advance($s.ID; "InTransit"; Null; $today; "test").success; "")
 TEST_Check($r; "stock: dispatch leaves the ledger short by the loaded units"; ds.StockMovement.all().sum("qty")=($units0-$s.lines.allocations.sum("qty")); "")
@@ -147,7 +148,8 @@ var $stockNow : Integer:=$dist.reconcile($request.centreID).query("kitTypeID = :
 If ($many.length>$stockNow)
 	TEST_Check($r; "rollback: more households than kits writes nothing"; Not($dist.record($request.centreID; $kitID; $many; $today+2; "test").success) && (ds.Distribution.all().length=$dsBefore); "")
 End if
-var $mixed : Object:=$dist.record($request.centreID; $kitID; [$many[0]; $house]; $today+2; "test")
+TEST_Check($r; "setup: households are waiting for the rollback test"; $many.length>0; String($many.length))
+var $mixed : Object:=$dist.record($request.centreID; $kitID; [($many.length>0) ? $many[0] : 0; $house]; $today+2; "test")
 TEST_Check($r; "rollback: one ineligible household cancels the whole distribution"; Not($mixed.success) && (ds.DistributionRecord.all().length=$records) && (ds.Distribution.all().length=$dsBefore); String($mixed.message))
 var $row : Object
 var $balanceOK : Boolean:=True
@@ -238,3 +240,24 @@ TEST_Check($r; "search: a saved date range survives JSON storage"; cs.SearchServ
 TEST_Check($r; "document: long reports paginate"; $docs.paginate($reportModel).length>=1; "")
 
 File("/PACKAGE/Evidence/reopen-mark.json").setText(JSON Stringify({requests: ds.AidRequest.all().length; units: ds.StockMovement.all().sum("qty"); records: ds.DistributionRecord.all().length; document: $waybill.number; snapshot: ds.IssuedDoc.query("number = :1"; $waybill.number).first().snapshot}))
+
+// ---- regressions found in the skills review
+var $shell : cs.Shell:=cs.Shell.new()
+var $centresBefore : Integer:=ds.Centre.all().length
+var $added : Object:=$shell.addCentre({name: "Test site"; district: "Test"; province: "Sofala"; population: 100; lat: -19.5; lon: 34.5})
+TEST_Check($r; "registering a site reports success and saves once"; $added.success && (ds.Centre.all().length=($centresBefore+1)) && (ds.Centre.get($added.centreID)#Null); String($added.message))
+TEST_Check($r; "references keep all digits past their padding"; (cs.Fmt.me.pad(10000; 4)="10000") && (cs.Fmt.me.pad(100; 2)="100") && (cs.Fmt.me.pad(7; 4)="0007"); "")
+var $nulls : Object:={daily: {time: ["2026-01-01"]; precipitation_sum: [1]; wind_speed_10m_max: [Null]; temperature_2m_max: [Null]}}
+TEST_Check($r; "api: null weather values do not raise"; cs.FeedService.me.parseForecast($nulls; [1]).length=1; "")
+TEST_Check($r; "api: a route with null distance is rejected"; cs.FeedService.me.parseRoute({code: "Ok"; routes: [{distance: Null; duration: Null; geometry: {coordinates: []}}]})=Null; "")
+TEST_Check($r; "api: a place with null coordinates is skipped"; cs.FeedService.me.parsePlaces([{display_name: "X"; lat: Null; lon: Null}]).length=0; "")
+var $long : Object:={rows: []}
+var $i : Integer
+$long.rows.push({kind: "th"})
+For ($i; 1; 80)
+	$long.rows.push({kind: "tr"})
+End for
+var $pages : Collection:=cs.DocumentService.me.paginate($long)
+TEST_Check($r; "documents: continuation pages repeat the table header"; ($pages.length>1) && ($pages[1][0].kind="th"); String($pages.length))
+var $place : Object:=cs.FeedService.me.parsePlaces([{display_name: "Buzi, Sofala, Zona Centro, Moçambique"; lat: "-20.07"; lon: "34.35"}])[0]
+TEST_Check($r; "api: a geocoded place yields district and province"; ($place.district="Buzi") && ($place.province="Sofala"); $place.district+"/"+$place.province)

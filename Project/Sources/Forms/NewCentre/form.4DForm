@@ -46,7 +46,8 @@
 					"dataSourceTypeHint": "text",
 					"events": [
 						"onDataChange"
-					]
+					],
+					"multiline": "no"
 				},
 				"l1": {
 					"type": "text",
@@ -67,7 +68,8 @@
 					"dataSourceTypeHint": "text",
 					"events": [
 						"onDataChange"
-					]
+					],
+					"multiline": "no"
 				},
 				"l2": {
 					"type": "text",
@@ -88,7 +90,8 @@
 					"dataSourceTypeHint": "text",
 					"events": [
 						"onDataChange"
-					]
+					],
+					"multiline": "no"
 				},
 				"l3": {
 					"type": "text",
@@ -109,7 +112,8 @@
 					"dataSourceTypeHint": "integer",
 					"events": [
 						"onDataChange"
-					]
+					],
+					"multiline": "no"
 				},
 				"l4": {
 					"type": "text",
@@ -130,7 +134,8 @@
 					"dataSourceTypeHint": "number",
 					"events": [
 						"onDataChange"
-					]
+					],
+					"multiline": "no"
 				},
 				"l5": {
 					"type": "text",
@@ -151,7 +156,8 @@
 					"dataSourceTypeHint": "number",
 					"events": [
 						"onDataChange"
-					]
+					],
+					"multiline": "no"
 				},
 				"btn_geocode": {
 					"type": "button",
@@ -214,5 +220,6 @@
 		"onClick",
 		"onTimer"
 	],
+	"menuBar": "Menu Bar #1",
 	"method": "method.4dm"
 }

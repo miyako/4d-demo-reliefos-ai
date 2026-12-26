@@ -1,6 +1,14 @@
 // Every date, number and currency shown to people is formatted here.
 singleton Class constructor()
 
+// Zero-padded to at least $digits; larger numbers are never truncated.
+Function pad($value : Integer; $digits : Integer) : Text
+	var $text : Text:=String($value)
+	While (Length($text)<$digits)
+		$text:="0"+$text
+	End while
+	return $text
+
 Function date($d : Date) : Text
 	If ($d=!00-00-00!)
 		return "—"

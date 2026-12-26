@@ -18,34 +18,43 @@ class Page(dict):
     def bound(self, name, x, y, w, h, expr, size=13, bold=False, **kw):
         """Read-only, borderless value bound to Form."""
         if bold: kw["fontWeight"] = "bold"
+        kw.setdefault("multiline", "no")
         self.add(name, "input", x, y, w, h, dataSource=expr, fontSize=size, enterable=False, focusable=False,
                  borderStyle="none", hideFocusRing=True, fill="transparent", scrollbarVertical="hidden", **kw)
     def multi(self, name, x, y, w, h, expr, size=12, **kw):
         self.bound(name, x, y, w, h, expr, size, multiline="yes", wordwrap="normal", **kw)
     def field(self, name, x, y, w, h, expr, hint="text", **kw):
         kw.setdefault("events", ["onDataChange"])
+        kw.setdefault("multiline", "no")
+        if hint == "date": kw.setdefault("dateFormat", "systemShort blankIfNull")
         self.add(name, "input", x, y, w, h, dataSource=expr, dataSourceTypeHint=hint, **kw)
     def button(self, name, x, y, w, h, text, **kw):
         self.add(name, "button", x, y, w, h, text=text, events=CLICK, **kw)
     def drop(self, name, x, y, w, expr):
-        self.add(name, "dropdown", x, y, w, 24, dataSource=expr, dataSourceTypeHint="object", events=["onClick", "onDataChange"])
+        self.add(name, "dropdown", x, y - 2, w, 28, dataSource=expr, dataSourceTypeHint="object", events=["onClick", "onDataChange"])
     def check(self, name, x, y, w, text, expr):
         self.add(name, "checkbox", x, y, w, 20, text=text, dataSource=expr, dataSourceTypeHint="boolean", events=CLICK)
     def pic(self, name, x, y, w, h, expr, events=()):
         self.add(name, "input", x, y, w, h, dataSource=expr, dataSourceTypeHint="picture", pictureFormat="truncatedTopLeft",
                  enterable=False, focusable=False, borderStyle="none", fill="transparent",
-                 scrollbarVertical="hidden", scrollbarHorizontal="hidden", events=list(events))
+                 scrollbarVertical="hidden", scrollbarHorizontal="hidden", events=list(events), dragging="none", dropping="none")
     def list(self, name, x, y, w, h, source, current, cols, multi=False, selected=None):
         extra = {}
+        total = sum(c[2] for c in cols)
+        widths = [max(20, c[2] * (w - 16) // total) for c in cols]
+        widths[-1] += (w - 16) - sum(widths)
+        cols = [(c[0], c[1], n) for c, n in zip(cols, widths)]
         if selected: extra["selectedItemsSource"] = selected
         self.add(name, "listbox", x, y, w, h, listboxType="collection", dataSource=source, currentItemSource=current,
-                 selectionMode="multiple" if multi else "single", resizingMode="legacy", rowHeight="24px", scrollbarHorizontal="hidden",
+                 selectionMode="multiple" if multi else "single", resizingMode="rightToLeft", rowHeight="24px", scrollbarHorizontal="hidden",
                  borderStyle="none", showHeaders=True, events=["onSelectionChange", "onDoubleClick", "onClick"],
                  columns=[dict(name=f"{name}_c{i}", dataSource=f"This.{key}", width=width, minWidth=20, truncateMode="withEllipsis",
                                enterable=False, verticalAlign="middle", header=dict(name=f"{name}_h{i}", text=title))
                           for i, (key, title, width) in enumerate(cols)], **extra)
 
 def save(name, pages, width, height, title="ReliefOS", method=None, **extra):
+    if name.startswith("Doc"): extra["colorScheme"] = "light"  # printed styling never follows the OS
+    else: extra["menuBar"] = "Menu Bar #1"
     d = FORMS / name
     d.mkdir(parents=True, exist_ok=True)
     form = {"$4d": {"version": "1", "kind": "form"}, "width": width, "height": height, "windowTitle": title,
@@ -67,6 +76,7 @@ def label(pg, name, x, y, w, h, expr, size=9, bold=False, align=None, **kw):
     if bold: kw["fontWeight"] = "bold"
     if align: kw["textAlign"] = align
     kw.setdefault("stroke", "#14272B")
+    kw.setdefault("multiline", "no")
     pg.add(name, "input", x, y, w, h, dataSource=expr, fontSize=size, enterable=False, borderStyle="none",
            fill="transparent", scrollbarVertical="hidden", scrollbarHorizontal="hidden", **kw)
 
@@ -88,8 +98,8 @@ printer("DocSection", 28, s)
 r = Page()
 r.rect("shade", 0, 0, 555, 16, borderRadius=0, fill="#E5ECEA", stroke="transparent")
 r.add("rule", "line", 0, 0, 555, 0, stroke="#14272B", strokeWidth=1)
-label(r, "c1", 3, 2, 273, 13, "Form.c1"); label(r, "c2", 279, 2, 72, 13, "Form.c2"); label(r, "c3", 353, 2, 52, 13, "Form.c3")
-label(r, "c4", 407, 2, 66, 13, "Form.c4"); label(r, "c5", 475, 2, 77, 13, "Form.c5", align="right")
+label(r, "c1", 3, 2, 273, 13, "Form.c1"); label(r, "c2", 279, 2, 66, 13, "Form.c2"); label(r, "c3", 347, 2, 62, 13, "Form.c3")
+label(r, "c4", 411, 2, 62, 13, "Form.c4"); label(r, "c5", 475, 2, 77, 13, "Form.c5", align="right")
 printer("DocRow", 17, r, "If (FORM Event.code=On Printing Detail)\n\tDOC_Style\nEnd if\n")
 g = Page()
 g.pic("figure", 0, 4, 555, 184, "Form.figure")
@@ -105,7 +115,7 @@ NAV = ["Operations", "Warehouses", "Allocation", "Shipments", "Distribution", "D
 p0 = Page(); p = [Page() for _ in range(8)]
 p0.rect("bg_page", 0, 0, 1280, 800, borderRadius=0)
 p0.rect("side_bar", 0, 0, 200, 800, borderRadius=0)
-p0.add("pic_logo", "picture", 14, 14, 34, 34, picture="/RESOURCES/Images/mark.svg", pictureFormat="proportional")
+p0.add("pic_logo", "picture", 14, 14, 34, 34, picture="/RESOURCES/Images/mark.svg", pictureFormat="scaled")
 p0.text("stx_brand", 54, 18, 140, 26, "ReliefOS", 21, True)
 p0.text("smu_org", 16, 52, 180, 18, "Harbour Relief Alliance", 11)
 for i, name in enumerate(NAV, 1):
@@ -138,7 +148,7 @@ a.text("tx_hmap", 232, 224, 620, 20, "Relief map — click a site, truck or stor
 a.pic("pic_map", 224, 250, 648, 510, "Form.mapPic", CLICK)
 a.rect("card_alerts", 892, 214, 372, 352)
 a.text("tx_halerts", 906, 224, 344, 20, "Exception centre — double-click to act", 14, True)
-a.list("lb_alerts", 898, 250, 360, 310, "Form.alerts", "Form.alert", [("severity", "Type", 88), ("title", "What", 190), ("detail", "Detail", 320)])
+a.list("lb_alerts", 898, 250, 360, 310, "Form.alerts", "Form.alert", [("severity", "Type", 90), ("title", "What", 112), ("detail", "Detail", 142)])
 a.rect("card_news", 892, 576, 372, 208)
 a.text("tx_hnews", 906, 586, 344, 20, "Situation bulletins", 14, True)
 a.list("lb_bulletins", 898, 610, 360, 148, "Form.bulletins", "Form.bulletin", [("date", "Published", 84), ("title", "Title (double-click opens)", 276)])
@@ -195,7 +205,7 @@ d = p[3]
 d.drop("dd_shstatus", 216, 70, 180, "Form.ddShStatus")
 d.drop("dd_loadwh", 660, 70, 230, "Form.ddLoadWh")
 d.button("btn_consolidate", 898, 68, 220, 28, "Consolidate into truck loads")
-d.list("lb_ships", 216, 104, 430, 680, "Form.shipments", "Form.shipmentItem", [("ref", "Ref.", 66), ("status", "Status", 78), ("store", "From", 74), ("truck", "Truck", 90), ("stops", "Stops", 240)])
+d.list("lb_ships", 216, 104, 430, 680, "Form.shipments", "Form.shipmentItem", [("ref", "Ref.", 62), ("status", "Status", 70), ("store", "From", 70), ("truck", "Truck", 90), ("stops", "Stops", 122)])
 d.rect("card_ship", 660, 104, 604, 680)
 d.bound("tx_sh", 674, 114, 576, 24, "Form.shTitle", 17, True)
 d.multi("mu_sh", 674, 142, 576, 34, "Form.shSub", 11)
@@ -292,7 +302,7 @@ h.button("btn_reprint", 216, 754, 160, 28, "Preview again")
 h.button("btn_repdf", 384, 754, 160, 28, "Save as PDF…")
 
 save("Shell", [p0] + p, 1280, 800, method="Form.onFormEvent(FORM Event)\n",
-     events=["onLoad", "onUnload", "onClick", "onDoubleClick", "onSelectionChange", "onDataChange", "onCloseBox", "onTimer"])
+     events=["onLoad", "onUnload", "onClick", "onDoubleClick", "onSelectionChange", "onDataChange", "onCloseBox", "onTimer", "onActivate"])
 
 # ---------------------------------------------------------------- dialogs
 def dialog(name, title, height, rows, extra=None, width=440):

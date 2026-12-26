@@ -1,8 +1,29 @@
-.DS_Store
-Data/
+# 4D data, logs and derived files
+[dD][aA][tT][aA]/
+Logs/
+DerivedData/
+Libraries/
 userPreferences.*/
-Project/DerivedData/
+
+# System files
+.DS_Store
+ehthumbs.db
+Thumbs.db
+
+# Tools provisioned by the 4D skills
+/tools/4dcatalog/
+/tools/4dform/
+/tools/4dlsp/
+/tools/4dcompile-errors/
+/tools/4dlang/
+/tools/4dcli/
+/tools/4dcomponents/
+
+# Staged components and compiler byproducts
+/Components/
+Resources/*.lproj/syntax*.json
+
+# Showcase site
 site/node_modules/
 site/dist/
 site/.astro/
-Libraries/

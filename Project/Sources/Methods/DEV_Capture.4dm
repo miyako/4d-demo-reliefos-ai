@@ -47,7 +47,7 @@ var $pick : Object:={values: ["Dondo Secondary School"]; index: 0}
 var $dialogs : Collection:=[\
 	{form: "NewRequest"; data: {ddCentre: $pick; ddKit: {values: ["Family shelter kit"]; index: 0}; kits: 20; urgency: 3; needed: $today+7}}; \
 	{form: "NewGift"; data: {ddDonor: {values: ["Kilima Foods"]; index: 0}; ddWh: {values: ["Beira Central Warehouse"]; index: 0}; ddItem: {values: ["Vegetable oil, 1 L"]; index: 0}; qty: 100; expiry: $today+200}}; \
-	{form: "NewCentre"; data: {name: "Buzi"; district: "Buzi"; province: "Sofala"; population: 2000; lat: -20.076; lon: 34.358; found: "OpenStreetMap: Buzi, Sofala, Zona Centro, Moçambique"}}; \
+	{form: "NewCentre"; data: {name: "Buzi"; district: "Buzi"; province: "Sofala"; population: 2000; lat: 0; lon: 0; found: ""; autoGeocode: True}}; \
 	{form: "Receive"; data: {title: "Delivery of SH-0010"; lines: [{id: 1; centre: "Chimoio Municipal Ground"; kit: "Safe water kit"; planned: 16; got: 16; reason: ""}]}}]
 var $dialog : Object
 For each ($dialog; $dialogs)

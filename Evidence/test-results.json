@@ -221,6 +221,11 @@
 			"detail": "HH-00010 already received this package in the last 30 days."
 		},
 		{
+			"name": "setup: households are waiting for the rollback test",
+			"passed": true,
+			"detail": "20"
+		},
+		{
 			"name": "rollback: one ineligible household cancels the whole distribution",
 			"passed": true,
 			"detail": "HH-00010 already received this package in the last 30 days."
@@ -374,10 +379,45 @@
 			"name": "document: long reports paginate",
 			"passed": true,
 			"detail": ""
+		},
+		{
+			"name": "registering a site reports success and saves once",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "references keep all digits past their padding",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "api: null weather values do not raise",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "api: a route with null distance is rejected",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "api: a place with null coordinates is skipped",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "documents: continuation pages repeat the table header",
+			"passed": true,
+			"detail": "3"
+		},
+		{
+			"name": "api: a geocoded place yields district and province",
+			"passed": true,
+			"detail": "Buzi/Sofala"
 		}
 	],
 	"failed": 0,
-	"startedAt": "2026-12-26T09:31:11.556Z",
+	"startedAt": "2026-12-26T10:11:20.955Z",
 	"dataset": {
 		"requests": 43,
 		"lots": 52,
@@ -388,7 +428,8 @@
 		"records": 438,
 		"events": 203
 	},
-	"total": 75,
-	"passed": 75,
+	"errors": [],
+	"total": 83,
+	"passed": 83,
 	"version": "2103"
 }

@@ -3,14 +3,14 @@
 | Kind of evidence | What was done | Result |
 |---|---|---|
 | Compiled project validation | `Compile project` for arm64 and x86_64 with tool4d 21.3 LTS | success, 0 diagnostics (`Evidence/compile.json`) |
-| Form definitions | `FORM LOAD` of all 10 forms | all loaded (`Evidence/forms.json`) |
-| Automated functional tests | fresh data file, tool4d | **75/75 passed** (`Evidence/test-results.json`) |
+| Form definitions | `FORM LOAD` of all 10 forms | all loaded; all pass the 4D form JSON schema |
+| Automated functional tests | fresh data file, tool4d | **83/83 passed** (`Evidence/test-results.json`) |
 | Persistence | second process reopens that data file | **6/6 passed** (`Evidence/reopen-results.json`) |
 | Normal launch | full 4D application, `On Startup`, fresh data file, then reopened | seeded and persisted (`Evidence/startup.json`) |
 | Runtime execution | full 4D application driven by `DEV_Capture` | screenshots, 5 PDFs, live API calls (`Evidence/api-run.json`, `pdf-run.json`) |
 | GUI interaction tests (mouse/keyboard) | **none performed** | see below |
 
-Run it again: `Scripts/test.sh` (headless) and `Scripts/capture.sh` (full application).
+Run it again: `Scripts/test.sh` (headless) and `Scripts/capture.sh` (full application). `test.sh` judges each run by its report (present, non-empty, no failures, no raised errors), because tool4d's exit status says nothing about test results; a deliberately failing check was confirmed to make it exit 1.
 
 ## What is not verified
 
@@ -64,6 +64,7 @@ Run it again: `Scripts/test.sh` (headless) and `Scripts/capture.sh` (full applic
 - ✅ distribution: queue is ordered by vulnerability
 - ✅ distribution: household served from delivered stock
 - ✅ duplicate: a household is not served twice in 30 days
+- ✅ setup: households are waiting for the rollback test
 - ✅ rollback: one ineligible household cancels the whole distribution
 - ✅ accountability: received = handed out + lost + in stock
 - ✅ expiry: an expired lot is not usable
@@ -95,6 +96,13 @@ Run it again: `Scripts/test.sh` (headless) and `Scripts/capture.sh` (full applic
 - ✅ document: every snapshot field printed as text stays text after parsing
 - ✅ search: a saved date range survives JSON storage
 - ✅ document: long reports paginate
+- ✅ registering a site reports success and saves once
+- ✅ references keep all digits past their padding
+- ✅ api: null weather values do not raise
+- ✅ api: a route with null distance is rejected
+- ✅ api: a place with null coordinates is skipped
+- ✅ documents: continuation pages repeat the table header
+- ✅ api: a geocoded place yields district and province
 - ✅ reopen: request count unchanged
 - ✅ reopen: stock ledger total unchanged
 - ✅ reopen: distribution records unchanged

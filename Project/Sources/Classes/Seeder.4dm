@@ -252,9 +252,8 @@ Function _today()
 		$i+=1
 	End for each
 	// Exceptions a coordinator must deal with.
-	var $lot : cs.LotEntity:=ds.Lot.query("item.sku = :1 and warehouse.code = :2"; "MAIZ"; "NPL").first()
 	This._ok(cs.StockService.me.receiveInKind(This.ids.KILIMA; This.ids.NPL; This.ids.MAIZ; 80; This.anchor+90; This.anchor-6; "H. Uamusse"))
-	$lot:=ds.Lot.query("item.sku = :1 and warehouse.code = :2"; "MAIZ"; "NPL").orderBy("ID desc").first()
+	var $lot : cs.LotEntity:=ds.Lot.query("item.sku = :1 and warehouse.code = :2"; "MAIZ"; "NPL").orderBy("ID desc").first()
 	This._ok(cs.StockService.me.setStatus($lot.ID; "Quarantine"; "Moisture reading above limit; awaiting lab result"; This.anchor-5; "Quality officer"))
 	var $expired : cs.LotEntity
 	$expired:=cs.StockService.me.newLot({itemID: This.ids.PURI; warehouseID: This.ids.QLM; donationID: ds.Donation.query("donor.code = :1"; "SHORE").first().ID; receivedOn: This.anchor-200; expiresOn: This.anchor-3; unitCost: 0.4}; 600; "L. Zandamela")

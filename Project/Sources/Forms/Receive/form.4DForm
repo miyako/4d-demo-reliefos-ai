@@ -31,7 +31,8 @@
 					"hideFocusRing": true,
 					"fill": "transparent",
 					"scrollbarVertical": "hidden",
-					"fontWeight": "bold"
+					"fontWeight": "bold",
+					"multiline": "no"
 				},
 				"mu_h": {
 					"type": "text",
@@ -52,7 +53,7 @@
 					"dataSource": "Form.lines",
 					"currentItemSource": "Form.line",
 					"selectionMode": "single",
-					"resizingMode": "legacy",
+					"resizingMode": "rightToLeft",
 					"rowHeight": "24px",
 					"scrollbarHorizontal": "hidden",
 					"borderStyle": "none",
@@ -66,7 +67,7 @@
 						{
 							"name": "lb_receive_c0",
 							"dataSource": "This.centre",
-							"width": 180,
+							"width": 181,
 							"minWidth": 20,
 							"truncateMode": "withEllipsis",
 							"enterable": false,
@@ -118,7 +119,7 @@
 						{
 							"name": "lb_receive_c4",
 							"dataSource": "This.reason",
-							"width": 240,
+							"width": 243,
 							"minWidth": 20,
 							"truncateMode": "withEllipsis",
 							"enterable": true,
@@ -161,5 +162,6 @@
 		"onLoad",
 		"onTimer"
 	],
+	"menuBar": "Menu Bar #1",
 	"method": "method.4dm"
 }

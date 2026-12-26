@@ -13,31 +13,31 @@
   "menus": [
     {
       "link": 32001,
-      "title": "File",
+      "title": ":xliff:CommonMenuFile",
       "items": [
-        { "title": "Quit", "shortcutAccel": true, "shortcutKey": "Q", "action": "quit" }
+        { "title": ":xliff:CommonMenuItemQuit", "shortcutAccel": true, "shortcutKey": "Q", "action": "quit" }
       ]
     },
     {
       "link": 32002,
-      "title": "Edit",
+      "title": ":xliff:CommonMenuEdit",
       "items": [
-        { "title": "Undo", "shortcutAccel": true, "shortcutKey": "Z", "action": "undo" },
+        { "title": ":xliff:CommonMenuItemUndo", "shortcutAccel": true, "shortcutKey": "Z", "action": "undo" },
         { "title": "(-", "isSeparator": true },
-        { "title": "Cut", "shortcutAccel": true, "shortcutKey": "X", "action": "cut" },
-        { "title": "Copy", "shortcutAccel": true, "shortcutKey": "C", "action": "copy" },
-        { "title": "Paste", "shortcutAccel": true, "shortcutKey": "V", "action": "paste" },
-        { "title": "Clear", "action": "clear" },
-        { "title": "SelectAll", "shortcutAccel": true, "shortcutKey": "A", "action": "selectAll" },
+        { "title": ":xliff:CommonMenuItemCut", "shortcutAccel": true, "shortcutKey": "X", "action": "cut" },
+        { "title": ":xliff:CommonMenuItemCopy", "shortcutAccel": true, "shortcutKey": "C", "action": "copy" },
+        { "title": ":xliff:CommonMenuItemPaste", "shortcutAccel": true, "shortcutKey": "V", "action": "paste" },
+        { "title": ":xliff:CommonMenuItemClear", "action": "clear" },
+        { "title": ":xliff:CommonMenuItemSelectAll", "shortcutAccel": true, "shortcutKey": "A", "action": "selectAll" },
         { "title": "(-", "isSeparator": true },
-        { "title": "ShowClipboard", "action": "showClipboard" }
+        { "title": ":xliff:CommonMenuItemShowClipboard", "action": "showClipboard" }
       ]
     },
     {
       "link": 32003,
-      "title": "Mode",
+      "title": ":xliff:CommonMenuMode",
       "items": [
-        { "title": "Design", "action": "design" }
+        { "title": ":xliff:CommonMenuItemDesign", "action": "design" }
       ]
     }
   ]
