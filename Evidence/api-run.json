@@ -1,5 +1,5 @@
 {
-	"ranAt": "2026-12-26T10:11:38.166Z",
+	"ranAt": "2026-12-26T10:17:38.814Z",
 	"openMeteo": {
 		"count": 84,
 		"success": true
@@ -44,13 +44,13 @@
 			"km": 171.7,
 			"hours": 3.5,
 			"source": "https://router.project-osrm.org/route/v1/driving/39.2666,-15.1165;39.9086,-16.2325?overview=simplified&geometries=geojson",
-			"retrievedAt": "2026-12-26T10:11:40.100Z"
+			"retrievedAt": "2026-12-26T10:17:40.911Z"
 		},
 		"forecast": {
 			"day": "2026-12-26",
 			"rainMm": 9.6,
 			"tempMax": 30.4,
-			"retrievedAt": "2026-12-26T10:11:39.332Z"
+			"retrievedAt": "2026-12-26T10:17:39.938Z"
 		},
 		"bulletin": {
 			"title": "Mozambique Health Cluster Bulletin, November 2026",

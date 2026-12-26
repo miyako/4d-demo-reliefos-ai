@@ -493,7 +493,7 @@ Function loadShipments()
 	var $rows : Collection:=[]
 	var $s : cs.ShipmentEntity
 	For each ($s; $found.orderBy("ID desc"))
-		$rows.push({id: $s.ID; ref: $s.ref; status: $s.status; store: $s.warehouse.city; truck: $s.truck.plate; stops: $s.lines.request.centre.extract("name").distinct().join(", ")})
+		$rows.push({id: $s.ID; ref: $s.ref; status: $s.status; store: $s.warehouse.city; truck: $s.truck.plate; stops: cs.LogisticsService.me.stopNames($s).join(", ")})
 	End for each
 	This.shipments:=$rows
 	var $names : Collection:=This.warehouses.extract("name")

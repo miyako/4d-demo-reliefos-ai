@@ -69,7 +69,7 @@ Scripts/capture.sh
 
 The first compiles, runs the acceptance tests on a fresh data file and reopens it; the second drives the full application to produce screenshots and PDFs.
 
-Latest results: compile 0 errors and 0 warnings, **83/83** tests, **6/6** persistence checks. **No mouse/keyboard GUI interaction tests were performed**; see [Testing](docs/TESTING.md).
+Latest results: compile 0 errors and 0 warnings, **84/84** tests, **6/6** persistence checks. **No mouse/keyboard GUI interaction tests were performed**; see [Testing](docs/TESTING.md).
 
 ## Documentation
 
@@ -100,15 +100,15 @@ No screens to add donors, suppliers, items, trucks, households or cash gifts; si
 
 ### Second round: review against the 4D skills
 
-**Work time:** 14 minutes of wall-clock time, 2026-12-26 18:59 to 19:13 JST. **Total for both rounds: 44 minutes** of active work (the gap between them is not counted).
+**Work time:** 19 minutes of wall-clock time, 2026-12-26 18:59 to 19:19 JST. **Total for both rounds: 49 minutes** of active work (the gap between them is not counted).
 
 | Session | Model calls | Input (uncached) | Cache write | Cache read | Output | Total |
 |---|---|---|---|---|---|---|
-| Build session | 31 | 79,330 | 160,233 | 6,398,666 | 57,812 | 6,696,041 |
+| Build session | 38 | 79,346 | 172,829 | 8,468,501 | 64,375 | 8,785,051 |
 | Its review agents | 52 | 104 | 1,189,851 | 7,867,787 | 91,839 | 9,149,581 |
 | Launching session | 16 | 48 | 11,898 | 1,564,331 | 4,230 | 1,580,507 |
-| **Second round** | 99 | 79,482 | 1,361,982 | 15,830,784 | 153,881 | 17,426,129 |
+| **Second round** | 106 | 79,498 | 1,374,578 | 17,900,619 | 160,444 | 19,515,139 |
 
-**Both rounds together: 31,070,352 tokens.**
+**Both rounds together: 33,159,362 tokens.**
 
-*How measured:* as above, now including the three review agents' transcripts; everything after the first measurement (18:39 JST) up to 19:13 JST, so it also holds the closing responses of the first round. Later responses are not counted.
+*How measured:* as above, now including the three review agents' transcripts; everything after the first measurement (18:39 JST) up to 19:19 JST, so it also holds the closing responses of the first round. Later responses are not counted.

@@ -288,3 +288,15 @@ Function _crew($volunteerID : Integer; $shipmentID : Integer; $role : Text; $day
 	cs.Db.me.make(ds.Assignment; {volunteerID: $v.ID; shipmentID: $s.ID; centreID: $s.lines.orderBy("stopOrder").first().request.centreID; role: $role; onDay: $day})
 	cs.Db.me.log($day; "Shipment"; $s.ref; "Crew"; $actor; $v.name+" as "+$role)
 	return {}
+
+// Site names of a shipment in the order the truck visits them.
+Function stopNames($shipment : cs.ShipmentEntity) : Collection
+	var $names : Collection:=[]
+	var $line : cs.ShipmentLineEntity
+	For each ($line; $shipment.lines.orderBy("stopOrder asc, ID asc"))
+		var $name : Text:=$line.request.centre.name
+		If ($names.indexOf($name)<0)
+			$names.push($name)
+		End if
+	End for each
+	return $names

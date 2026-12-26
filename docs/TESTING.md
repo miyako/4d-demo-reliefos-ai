@@ -4,7 +4,7 @@
 |---|---|---|
 | Compiled project validation | `Compile project` for arm64 and x86_64 with tool4d 21.3 LTS | success, 0 diagnostics (`Evidence/compile.json`) |
 | Form definitions | `FORM LOAD` of all 10 forms | all loaded; all pass the 4D form JSON schema |
-| Automated functional tests | fresh data file, tool4d | **83/83 passed** (`Evidence/test-results.json`) |
+| Automated functional tests | fresh data file, tool4d | **84/84 passed** (`Evidence/test-results.json`) |
 | Persistence | second process reopens that data file | **6/6 passed** (`Evidence/reopen-results.json`) |
 | Normal launch | full 4D application, `On Startup`, fresh data file, then reopened | seeded and persisted (`Evidence/startup.json`) |
 | Runtime execution | full 4D application driven by `DEV_Capture` | screenshots, 5 PDFs, live API calls (`Evidence/api-run.json`, `pdf-run.json`) |
@@ -103,6 +103,7 @@ Run it again: `Scripts/test.sh` (headless) and `Scripts/capture.sh` (full applic
 - ✅ api: a place with null coordinates is skipped
 - ✅ documents: continuation pages repeat the table header
 - ✅ api: a geocoded place yields district and province
+- ✅ shipments: stops are listed in visiting order
 - ✅ reopen: request count unchanged
 - ✅ reopen: stock ledger total unchanged
 - ✅ reopen: distribution records unchanged

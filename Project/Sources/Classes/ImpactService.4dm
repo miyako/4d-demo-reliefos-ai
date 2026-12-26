@@ -78,7 +78,7 @@ Function trace($lotID : Integer) : Object
 		$out.ledger.push({date: cs.Fmt.me.date($m.movedOn); kind: $m.kind; qty: $m.qty; ref: $m.ref; actor: $m.actor; reason: $m.reason})
 	End for each
 	var $a : cs.AllocationEntity
-	For each ($a; $lot.allocations.query("status = :1"; "Dispatched"))
+	For each ($a; $lot.allocations.query("status = :1"; "Dispatched").orderBy("shipmentLine.shipment.ref asc, ID asc"))
 		var $line : cs.ShipmentLineEntity:=$a.shipmentLine
 		var $households : Integer:=$line.records.length
 		$out.destinations.push({shipment: $line.shipment.ref; status: $line.shipment.status; centre: $line.request.centre.name; request: $line.request.ref; units: $a.qty; households: $households})

@@ -414,10 +414,15 @@
 			"name": "api: a geocoded place yields district and province",
 			"passed": true,
 			"detail": "Buzi/Sofala"
+		},
+		{
+			"name": "shipments: stops are listed in visiting order",
+			"passed": true,
+			"detail": ""
 		}
 	],
 	"failed": 0,
-	"startedAt": "2026-12-26T10:11:20.955Z",
+	"startedAt": "2026-12-26T10:17:29.641Z",
 	"dataset": {
 		"requests": 43,
 		"lots": 52,
@@ -429,7 +434,7 @@
 		"events": 203
 	},
 	"errors": [],
-	"total": 83,
-	"passed": 83,
+	"total": 84,
+	"passed": 84,
 	"version": "2103"
 }

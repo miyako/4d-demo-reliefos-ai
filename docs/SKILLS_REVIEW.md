@@ -29,9 +29,9 @@ Checks run: `check-syntax` and `validate` of the LSP bridge over all `.4dm` file
 | Printed column header clipped ("Handed ou") | |
 | Empty date fields showed `00/00/00` | |
 
-**Conventions and smaller items:** geocoding runs in a worker instead of blocking the dialog; the feed worker always reports back; locked-record failures of `drop()` are checked; utility methods are invisible; menus use 4D's `:xliff:` titles and forms name the menu bar; print forms are pinned to the light scheme; print preview sets A4 and clears a previous PDF destination; continuation pages repeat the table header and figures keep their heading; the coverage chart is capped at 21 rows; runtime colours are re-applied when the window is activated after an OS appearance change; single-line inputs declare `multiline: no`; dropdowns are 28 px; `.gitignore` carries the canonical entries; search says when households are truncated and takes them in order; unused code removed; `capture.sh` stays in the background, stops its own 4D on timeout and fails on logged errors.
+**Conventions and smaller items:** geocoding runs in a worker instead of blocking the dialog; the feed worker always reports back; locked-record failures of `drop()` are checked; utility methods are invisible; menus use 4D's `:xliff:` titles and forms name the menu bar; print forms are pinned to the light scheme; print preview sets A4 and clears a previous PDF destination; continuation pages repeat the table header and figures keep their heading; the coverage chart is capped at 21 rows; runtime colours are re-applied when the window is activated after an OS appearance change; single-line inputs declare `multiline: no`; dropdowns are 28 px; `.gitignore` carries the canonical entries; search says when households are truncated and takes them in order; shipment stops are listed in visiting order and lot-trace destinations by shipment; unused code removed; `capture.sh` stays in the background, stops its own 4D on timeout and fails on logged errors.
 
-Six regression checks and one set-up check were added for these and one for geocoded addresses (75 → 83 tests).
+Six regression checks and one set-up check were added for these and one for geocoded addresses (75 → 83 tests; a later check for stop order makes 84).
 
 ## Deliberately left
 
@@ -48,6 +48,10 @@ Six regression checks and one set-up check were added for these and one for geoc
 | Catalog journaling off, `roles.json` empty, no `dependencies.json` | Demonstration database without components or users |
 | Controller properties typed `Variant` | No behaviour change |
 | Skills not added as an `.agents` submodule | Not requested |
+| Ellipsis kept on every list column, not only long-text ones (`listbox.md`) | Columns now fit their list; an ellipsis shows a long value was cut instead of clipping it silently |
+| Printed forms declare `detailScreen` as destination | They print correctly; no observed effect |
+| Reset message gives no record counts (`demo-sample-data`); README gives no disk-space figure | Cosmetic |
+| Save-file dialogs pass a suggested folder as well as a name | Only the name is carried by 4D; harmless |
 
 ## Skill statements that did not match 4D 21.3 (not edited)
 

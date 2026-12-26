@@ -261,3 +261,16 @@ var $pages : Collection:=cs.DocumentService.me.paginate($long)
 TEST_Check($r; "documents: continuation pages repeat the table header"; ($pages.length>1) && ($pages[1][0].kind="th"); String($pages.length))
 var $place : Object:=cs.FeedService.me.parsePlaces([{display_name: "Buzi, Sofala, Zona Centro, Moçambique"; lat: "-20.07"; lon: "34.35"}])[0]
 TEST_Check($r; "api: a geocoded place yields district and province"; ($place.district="Buzi") && ($place.province="Sofala"); $place.district+"/"+$place.province)
+var $trip : cs.ShipmentEntity
+var $ordered : Boolean:=True
+For each ($trip; ds.Shipment.all())
+	var $visits : Collection:=[]
+	var $leg : cs.ShipmentLineEntity
+	For each ($leg; $trip.lines.orderBy("stopOrder asc, ID asc"))
+		If ($visits.indexOf($leg.request.centre.name)<0)
+			$visits.push($leg.request.centre.name)
+		End if
+	End for each
+	$ordered:=$ordered && (cs.LogisticsService.me.stopNames($trip).join("|")=$visits.join("|"))
+End for each
+TEST_Check($r; "shipments: stops are listed in visiting order"; $ordered; "")

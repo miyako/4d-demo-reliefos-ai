@@ -44,7 +44,7 @@ Function run($c : Object) : Collection
 			$found:=$found.query("lines.request.centre.province = :1"; $province)
 		End if
 		For each ($e; $found)
-			$out.push({kind: "Shipment"; title: $e.ref+" · "+$e.truck.plate; detail: $e.warehouse.name+" → "+$e.lines.request.centre.extract("name").distinct().join(", "); status: $e.status; day: $e.createdOn; page: 4; id: $e.ID})
+			$out.push({kind: "Shipment"; title: $e.ref+" · "+$e.truck.plate; detail: $e.warehouse.name+" → "+cs.LogisticsService.me.stopNames($e).join(", "); status: $e.status; day: $e.createdOn; page: 4; id: $e.ID})
 		End for each
 	End if
 	If (($kind="Everything") || ($kind="Lots")) && ($minUrgency=0) && ($province="")
